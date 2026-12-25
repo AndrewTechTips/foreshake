@@ -1,7 +1,7 @@
 [project]
 name = "foreshake"
 version = "0.1.0"
-description = "Earthquake early warning with a multi-station transformer, tested on countries it has never seen"
+description = "Earthquake early warning with a transformer, tested on two countries it was never trained on"
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "Andrei Condrea" }]

@@ -1,0 +1,12 @@
+{
+ "shaking_with_1": 1.031,
+ "shaking_with_3": 1.06,
+ "shaking_with_5": 1.04,
+ "shaking_with_10": 1.0,
+ "shaking_with_20": 1.0,
+ "shaking_without_1": 1.084,
+ "shaking_without_3": 1.117,
+ "shaking_without_5": 1.123,
+ "shaking_without_10": 1.167,
+ "shaking_without_20": 1.113
+}

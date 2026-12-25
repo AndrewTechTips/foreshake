@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.idea/
+.vscode/
+.DS_Store
+*.egg-info/
+
+# seismic data is downloaded from its source, never republished here
+data/
+results/
+logs/
+
+# only the five final models and their calibration are committed
+models/*
+!models/final_[0-4].pt
+!models/calibration.json
+!models/memory_calibration.json
+!models/classical.npz

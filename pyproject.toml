@@ -1,0 +1,29 @@
+[project]
+name = "foreshake"
+version = "0.1.0"
+description = "Earthquake early warning with a multi-station transformer, tested on countries it has never seen"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Andrei Condrea" }]
+requires-python = ">=3.11,<3.14"
+dependencies = ["numpy", "scipy", "obspy", "setuptools<81", "torch"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["setuptools>=77,<81"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["foreshake"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+ignore = ["E731", "E741"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

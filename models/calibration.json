@@ -1,0 +1,22 @@
+{
+ "magnitude_with_1": 1.548,
+ "shaking_with_1": 1.47,
+ "magnitude_with_3": 1.526,
+ "shaking_with_3": 1.467,
+ "magnitude_with_5": 1.491,
+ "shaking_with_5": 1.416,
+ "magnitude_with_10": 1.398,
+ "shaking_with_10": 1.254,
+ "magnitude_with_20": 1.37,
+ "shaking_with_20": 1.06,
+ "magnitude_without_1": 1.474,
+ "shaking_without_1": 1.452,
+ "magnitude_without_3": 1.502,
+ "shaking_without_3": 1.511,
+ "magnitude_without_5": 1.49,
+ "shaking_without_5": 1.498,
+ "magnitude_without_10": 1.424,
+ "shaking_without_10": 1.424,
+ "magnitude_without_20": 1.33,
+ "shaking_without_20": 1.18
+}

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1038 658" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Error of the predicted shaking over time in the two final tests, for the classical method, the best simple method and Foreshake">
+<rect width="1038" height="658" rx="14" fill="#f1f4f1"/>
+<text x="24.0" y="36.0" font-size="17" fill="#26351f" text-anchor="start" font-weight="600">Mean error of the predicted shaking, in log10 units</text>
+<circle cx="30" cy="61" r="5" fill="#7d8a78"/><text x="42.0" y="66.0" font-size="14" fill="#26351f" text-anchor="start" font-weight="400">Classical method</text>
+<circle cx="188.4" cy="61" r="5" fill="#b8691a"/><text x="200.4" y="66.0" font-size="14" fill="#26351f" text-anchor="start" font-weight="400">Best simple method at that moment</text>
+<circle cx="472.6" cy="61" r="5" fill="#0c6f9e"/><text x="484.6" y="66.0" font-size="14" fill="#26351f" text-anchor="start" font-weight="400">Foreshake</text>
+<text x="46.0" y="100.0" font-size="14" fill="#26351f" text-anchor="start" font-weight="400"><tspan font-weight="600">Romania, 824 quakes</tspan>, at a station</text>
+<path d="M46 312.0h400" stroke="#26351f"/>
+<text x="38.0" y="316.0" font-size="12" fill="#4a5540" text-anchor="end" font-weight="400">0</text>
+<path d="M46 245.3h400" stroke="#d3dad3"/>
+<text x="38.0" y="249.3" font-size="12" fill="#4a5540" text-anchor="end" font-weight="400">0.4</text>
+<path d="M46 178.7h400" stroke="#d3dad3"/>
+<text x="38.0" y="182.7" font-size="12" fill="#4a5540" text-anchor="end" font-weight="400">0.8</text>
+<path d="M46 112.0h400" stroke="#d3dad3"/>
+<text x="38.0" y="116.0" font-size="12" fill="#4a5540" text-anchor="end" font-weight="400">1.2</text>
+<text x="68.0" y="331.0" font-size="12" fill="#4a5540" text-anchor="middle" font-weight="400">1 s</text>
+<text x="157.0" y="331.0" font-size="12" fill="#4a5540" text-anchor="middle" font-weight="400">3 s</text>
+<text x="246.0" y="331.0" font-size="12" fill="#4a5540" text-anchor="middle" font-weight="400">5 s</text>
+<text x="335.0" y="331.0" font-size="12" fill="#4a5540" text-anchor="middle" font-weight="400">10 s</text>
+<text x="424.0" y="331.0" font-size="12" fill="#4a5540" text-anchor="middle" font-weight="400">20 s</text>
+<path d="M68.0 172.7L157.0 212.5L246.0 227.3L335.0 228.3L424.0 238.3" fill="none" stroke="#7d8a78" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="68.0" cy="172.7" r="4.5" fill="#7d8a78" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="157.0" cy="212.5" r="4.5" fill="#7d8a78" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="246.0" cy="227.3" r="4.5" fill="#7d8a78" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="335.0" cy="228.3" r="4.5" fill="#7d8a78" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="424.0" cy="238.3" r="4.5" fill="#7d8a78" stroke="#f1f4f1" stroke-width="2"/>
+<path d="M68.0 229.8L157.0 246.3L246.0 257.5L335.0 271.8L424.0 273.8" fill="none" stroke="#b8691a" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="68.0" cy="229.8" r="4.5" fill="#b8691a" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="157.0" cy="246.3" r="4.5" fill="#b8691a" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="246.0" cy="257.5" r="4.5" fill="#b8691a" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="335.0" cy="271.8" r="4.5" fill="#b8691a" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="424.0" cy="273.8" r="4.5" fill="#b8691a" stroke="#f1f4f1" stroke-width="2"/>
+<path d="M68.0 239.8L157.0 257.0L246.0 264.2L335.0 268.0L424.0 274.3" fill="none" stroke="#0c6f9e" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="68.0" cy="239.8" r="4.5" fill="#0c6f9e" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="157.0" cy="257.0" r="4.5" fill="#0c6f9e" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="246.0" cy="264.2" r="4.5" fill="#0c6f9e" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="335.0" cy="268.0" r="4.5" fill="#0c6f9e" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="424.0" cy="274.3" r="4.5" fill="#0c6f9e" stroke="#f1f4f1" stroke-width="2"/>
+<text x="46.0" y="384.0" font-size="14" fill="#26351f" text-anchor="start" font-weight="400"><tspan font-weight="600">Romania, 824 quakes</tspan>, where there is no station</text>
+<path d="M46 596.0h400" stroke="#26351f"/>
+<text x="38.0" y="600.0" font-size="12" fill="#4a5540" text-anchor="end" font-weight="400">0</text>
+<path d="M46 529.3h400" stroke="#d3dad3"/>
+<text x="38.0" y="533.3" font-size="12" fill="#4a5540" text-anchor="end" font-weight="400">0.4</text>
+<path d="M46 462.7h400" stroke="#d3dad3"/>
+<text x="38.0" y="466.7" font-size="12" fill="#4a5540" text-anchor="end" font-weight="400">0.8</text>
+<path d="M46 396.0h400" stroke="#d3dad3"/>
+<text x="38.0" y="400.0" font-size="12" fill="#4a5540" text-anchor="end" font-weight="400">1.2</text>
+<text x="68.0" y="615.0" font-size="12" fill="#4a5540" text-anchor="middle" font-weight="400">1 s</text>
+<text x="157.0" y="615.0" font-size="12" fill="#4a5540" text-anchor="middle" font-weight="400">3 s</text>
+<text x="246.0" y="615.0" font-size="12" fill="#4a5540" text-anchor="middle" font-weight="400">5 s</text>
+<text x="335.0" y="615.0" font-size="12" fill="#4a5540" text-anchor="middle" font-weight="400">10 s</text>
+<text x="424.0" y="615.0" font-size="12" fill="#4a5540" text-anchor="middle" font-weight="400">20 s</text>
+<path d="M68.0 448.5L157.0 477.3L246.0 496.2L335.0 504.7L424.0 516.2" fill="none" stroke="#7d8a78" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="68.0" cy="448.5" r="4.5" fill="#7d8a78" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="157.0" cy="477.3" r="4.5" fill="#7d8a78" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="246.0" cy="496.2" r="4.5" fill="#7d8a78" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="335.0" cy="504.7" r="4.5" fill="#7d8a78" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="424.0" cy="516.2" r="4.5" fill="#7d8a78" stroke="#f1f4f1" stroke-width="2"/>
+<path d="M68.0 497.3L157.0 505.5L246.0 513.7L335.0 523.3L424.0 527.0" fill="none" stroke="#b8691a" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="68.0" cy="497.3" r="4.5" fill="#b8691a" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="157.0" cy="505.5" r="4.5" fill="#b8691a" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="246.0" cy="513.7" r="4.5" fill="#b8691a" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="335.0" cy="523.3" r="4.5" fill="#b8691a" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="424.0" cy="527.0" r="4.5" fill="#b8691a" stroke="#f1f4f1" stroke-width="2"/>
+<path d="M68.0 509.8L157.0 521.8L246.0 527.2L335.0 530.5L424.0 528.7" fill="none" stroke="#0c6f9e" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="68.0" cy="509.8" r="4.5" fill="#0c6f9e" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="157.0" cy="521.8" r="4.5" fill="#0c6f9e" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="246.0" cy="527.2" r="4.5" fill="#0c6f9e" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="335.0" cy="530.5" r="4.5" fill="#0c6f9e" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="424.0" cy="528.7" r="4.5" fill="#0c6f9e" stroke="#f1f4f1" stroke-width="2"/>
+<text x="508.0" y="100.0" font-size="14" fill="#26351f" text-anchor="start" font-weight="400"><tspan font-weight="600">Alaska, 1,334 quakes</tspan>, at a station</text>
+<path d="M508 312.0h400" stroke="#26351f"/>
+<path d="M508 245.3h400" stroke="#d3dad3"/>
+<path d="M508 178.7h400" stroke="#d3dad3"/>
+<path d="M508 112.0h400" stroke="#d3dad3"/>
+<text x="530.0" y="331.0" font-size="12" fill="#4a5540" text-anchor="middle" font-weight="400">1 s</text>
+<text x="619.0" y="331.0" font-size="12" fill="#4a5540" text-anchor="middle" font-weight="400">3 s</text>
+<text x="708.0" y="331.0" font-size="12" fill="#4a5540" text-anchor="middle" font-weight="400">5 s</text>
+<text x="797.0" y="331.0" font-size="12" fill="#4a5540" text-anchor="middle" font-weight="400">10 s</text>
+<text x="886.0" y="331.0" font-size="12" fill="#4a5540" text-anchor="middle" font-weight="400">20 s</text>
+<path d="M530.0 131.3L619.0 189.2L708.0 223.7L797.0 247.5L886.0 257.3" fill="none" stroke="#7d8a78" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="530.0" cy="131.3" r="4.5" fill="#7d8a78" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="619.0" cy="189.2" r="4.5" fill="#7d8a78" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="708.0" cy="223.7" r="4.5" fill="#7d8a78" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="797.0" cy="247.5" r="4.5" fill="#7d8a78" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="886.0" cy="257.3" r="4.5" fill="#7d8a78" stroke="#f1f4f1" stroke-width="2"/>
+<path d="M530.0 243.5L619.0 249.2L708.0 255.2L797.0 265.0L886.0 274.7" fill="none" stroke="#b8691a" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="530.0" cy="243.5" r="4.5" fill="#b8691a" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="619.0" cy="249.2" r="4.5" fill="#b8691a" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="708.0" cy="255.2" r="4.5" fill="#b8691a" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="797.0" cy="265.0" r="4.5" fill="#b8691a" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="886.0" cy="274.7" r="4.5" fill="#b8691a" stroke="#f1f4f1" stroke-width="2"/>
+<path d="M530.0 244.3L619.0 250.2L708.0 256.0L797.0 265.5L886.0 276.2" fill="none" stroke="#0c6f9e" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="530.0" cy="244.3" r="4.5" fill="#0c6f9e" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="619.0" cy="250.2" r="4.5" fill="#0c6f9e" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="708.0" cy="256.0" r="4.5" fill="#0c6f9e" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="797.0" cy="265.5" r="4.5" fill="#0c6f9e" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="886.0" cy="276.2" r="4.5" fill="#0c6f9e" stroke="#f1f4f1" stroke-width="2"/>
+<text x="912.0" y="262.3" font-size="13" fill="#26351f" text-anchor="start" font-weight="400">Classical</text>
+<text x="912.0" y="279.7" font-size="13" fill="#26351f" text-anchor="start" font-weight="400">Best simple</text>
+<text x="912.0" y="295.7" font-size="13" fill="#26351f" text-anchor="start" font-weight="400">Foreshake</text>
+<text x="508.0" y="384.0" font-size="14" fill="#26351f" text-anchor="start" font-weight="400"><tspan font-weight="600">Alaska, 1,334 quakes</tspan>, where there is no station</text>
+<path d="M508 596.0h400" stroke="#26351f"/>
+<path d="M508 529.3h400" stroke="#d3dad3"/>
+<path d="M508 462.7h400" stroke="#d3dad3"/>
+<path d="M508 396.0h400" stroke="#d3dad3"/>
+<text x="530.0" y="615.0" font-size="12" fill="#4a5540" text-anchor="middle" font-weight="400">1 s</text>
+<text x="619.0" y="615.0" font-size="12" fill="#4a5540" text-anchor="middle" font-weight="400">3 s</text>
+<text x="708.0" y="615.0" font-size="12" fill="#4a5540" text-anchor="middle" font-weight="400">5 s</text>
+<text x="797.0" y="615.0" font-size="12" fill="#4a5540" text-anchor="middle" font-weight="400">10 s</text>
+<text x="886.0" y="615.0" font-size="12" fill="#4a5540" text-anchor="middle" font-weight="400">20 s</text>
+<path d="M530.0 401.5L619.0 449.0L708.0 484.5L797.0 516.3L886.0 536.8" fill="none" stroke="#7d8a78" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="530.0" cy="401.5" r="4.5" fill="#7d8a78" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="619.0" cy="449.0" r="4.5" fill="#7d8a78" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="708.0" cy="484.5" r="4.5" fill="#7d8a78" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="797.0" cy="516.3" r="4.5" fill="#7d8a78" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="886.0" cy="536.8" r="4.5" fill="#7d8a78" stroke="#f1f4f1" stroke-width="2"/>
+<path d="M530.0 525.8L619.0 523.2L708.0 525.5L797.0 531.3L886.0 540.7" fill="none" stroke="#b8691a" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="530.0" cy="525.8" r="4.5" fill="#b8691a" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="619.0" cy="523.2" r="4.5" fill="#b8691a" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="708.0" cy="525.5" r="4.5" fill="#b8691a" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="797.0" cy="531.3" r="4.5" fill="#b8691a" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="886.0" cy="540.7" r="4.5" fill="#b8691a" stroke="#f1f4f1" stroke-width="2"/>
+<path d="M530.0 523.3L619.0 526.7L708.0 530.2L797.0 537.7L886.0 546.2" fill="none" stroke="#0c6f9e" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="530.0" cy="523.3" r="4.5" fill="#0c6f9e" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="619.0" cy="526.7" r="4.5" fill="#0c6f9e" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="708.0" cy="530.2" r="4.5" fill="#0c6f9e" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="797.0" cy="537.7" r="4.5" fill="#0c6f9e" stroke="#f1f4f1" stroke-width="2"/>
+<circle cx="886.0" cy="546.2" r="4.5" fill="#0c6f9e" stroke="#f1f4f1" stroke-width="2"/>
+<text x="912.0" y="541.8" font-size="13" fill="#26351f" text-anchor="start" font-weight="400">Classical</text>
+<text x="912.0" y="557.8" font-size="13" fill="#26351f" text-anchor="start" font-weight="400">Best simple</text>
+<text x="912.0" y="573.8" font-size="13" fill="#26351f" text-anchor="start" font-weight="400">Foreshake</text>
+<text x="24.0" y="642.0" font-size="13" fill="#4a5540" text-anchor="start" font-weight="400">Seconds since the first station detected the quake</text>
+</svg>

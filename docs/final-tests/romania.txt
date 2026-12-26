@@ -1,0 +1,217 @@
+
+=== romania, with station, 1 s: shaking error ===
+without memory:
+  all                  classical 0.836  neighbours 0.538  classical+ 0.495  small_net 0.493  transformer 0.433  | against classical -48.2% [-50, -46], against the small network -12.2% [-14, -10]  (824 quakes, 8097 places)
+  deep (over 60 km)    classical 0.849  neighbours 0.545  classical+ 0.509  small_net 0.512  transformer 0.445  | against classical -47.6% [-50, -45], against the small network -13.1% [-15, -11]  (671 quakes, 5977 places)
+  shallow              classical 0.800  neighbours 0.516  classical+ 0.456  small_net 0.439  transformer 0.398  | against classical -50.2% [-55, -45], against the small network  -9.3% [-14, -4]  (153 quakes, 2120 places)
+  above 4.5            classical 0.746  neighbours 0.573  classical+ 0.574  small_net 0.524  transformer 0.424  | against classical -43.2% [-55, -28], against the small network -19.1% [-29, -9]  (31 quakes, 485 places)
+  above 5              classical 0.732  neighbours 0.732  classical+ 0.627  small_net 0.591  transformer 0.437  | against classical -40.3% [-63, -9], against the small network -26.0% [-41, -9]  (9 quakes, 143 places)
+with station memory:
+  all                  classical 0.582  small_net 0.417  transformer 0.388  | against classical -33.3% [-36, -30], against the small network  -6.9% [-9, -4]  (824 quakes, 8097 places)
+  deep (over 60 km)    classical 0.584  small_net 0.416  transformer 0.394  | against classical -32.5% [-36, -29], against the small network  -5.3% [-8, -3]  (671 quakes, 5977 places)
+  shallow              classical 0.575  small_net 0.419  transformer 0.371  | against classical -35.5% [-41, -30], against the small network -11.5% [-17, -5]  (153 quakes, 2120 places)
+  above 4.5            classical 0.789  small_net 0.625  transformer 0.504  | against classical -36.1% [-48, -24], against the small network -19.4% [-28, -10]  (31 quakes, 485 places)
+  above 5              classical 0.857  small_net 0.706  transformer 0.514  | against classical -40.0% [-57, -21], against the small network -27.2% [-41, -11]  (9 quakes, 143 places)
+  all                  magnitude: classical 0.807, transformer 0.332 (on average -0.12)   location, km: classical 19.1, transformer 19.7
+  deep (over 60 km)    magnitude: classical 0.836, transformer 0.330 (on average -0.18)   location, km: classical 18.4, transformer 18.9
+  shallow              magnitude: classical 0.683, transformer 0.340 (on average +0.15)   location, km: classical 32.2, transformer 32.2
+  above 4.5            magnitude: classical 0.943, transformer 0.462 (on average -0.45)   location, km: classical 16.9, transformer 17.0
+  above 5              magnitude: classical 0.926, transformer 0.377 (on average -0.38)   location, km: classical 15.8, transformer 15.8
+  90% interval: shaking raw 92%, widened 98%, with memory 92%; magnitude raw 83%, widened 94%  | predicted minus true shaking, on average: +0.133, with memory -0.031
+  above 10 cm/s2 (83 places), caught / false alarms: plum 6 / 3   classical 21 / 52   small_net 23 / 9   transformer 33 / 14   transformer with memory 15 / 9
+
+=== romania, with station, 3 s: shaking error ===
+without memory:
+  all                  classical 0.597  neighbours 0.442  classical+ 0.398  small_net 0.394  transformer 0.330  | against classical -44.7% [-47, -42], against the small network -16.3% [-19, -14]  (824 quakes, 7337 places)
+  deep (over 60 km)    classical 0.598  neighbours 0.424  classical+ 0.379  small_net 0.388  transformer 0.320  | against classical -46.5% [-49, -44], against the small network -17.6% [-21, -15]  (671 quakes, 5268 places)
+  shallow              classical 0.595  neighbours 0.488  classical+ 0.446  small_net 0.409  transformer 0.355  | against classical -40.3% [-46, -34], against the small network -13.1% [-18, -8]  (153 quakes, 2069 places)
+  above 4.5            classical 0.577  neighbours 0.505  classical+ 0.459  small_net 0.393  transformer 0.380  | against classical -34.2% [-50, -15], against the small network  -3.6% [-14, +8]  (31 quakes, 461 places)
+  above 5              classical 0.508  neighbours 0.591  classical+ 0.465  small_net 0.386  transformer 0.332  | against classical -34.7% [-51, -15], against the small network -14.1% [-22, -5]  (9 quakes, 131 places)
+with station memory:
+  all                  classical 0.421  small_net 0.335  transformer 0.314  | against classical -25.5% [-29, -22], against the small network  -6.3% [-9, -4]  (824 quakes, 7337 places)
+  deep (over 60 km)    classical 0.403  small_net 0.317  transformer 0.309  | against classical -23.3% [-27, -19], against the small network  -2.4% [-5, +0]  (671 quakes, 5268 places)
+  shallow              classical 0.468  small_net 0.383  transformer 0.327  | against classical -30.2% [-37, -23], against the small network -14.6% [-20, -10]  (153 quakes, 2069 places)
+  above 4.5            classical 0.566  small_net 0.470  transformer 0.375  | against classical -33.8% [-48, -17], against the small network -20.4% [-30, -9]  (31 quakes, 461 places)
+  above 5              classical 0.528  small_net 0.423  transformer 0.323  | against classical -38.8% [-51, -20], against the small network -23.6% [-29, -15]  (9 quakes, 131 places)
+  all                  magnitude: classical 0.532, transformer 0.323 (on average -0.19)   location, km: classical 18.5, transformer 18.7
+  deep (over 60 km)    magnitude: classical 0.553, transformer 0.327 (on average -0.25)   location, km: classical 19.0, transformer 19.2
+  shallow              magnitude: classical 0.442, transformer 0.305 (on average +0.06)   location, km: classical 13.2, transformer 13.1
+  above 4.5            magnitude: classical 0.521, transformer 0.378 (on average -0.35)   location, km: classical 15.7, transformer 15.5
+  above 5              magnitude: classical 0.373, transformer 0.200 (on average -0.15)   location, km: classical 11.3, transformer 11.1
+  90% interval: shaking raw 91%, widened 97%, with memory 92%; magnitude raw 75%, widened 89%  | predicted minus true shaking, on average: -0.009, with memory -0.042
+  above 10 cm/s2 (73 places), caught / false alarms: plum 15 / 8   classical 23 / 19   small_net 40 / 7   transformer 43 / 6   transformer with memory 39 / 6
+
+=== romania, with station, 5 s: shaking error ===
+without memory:
+  all                  classical 0.508  neighbours 0.384  classical+ 0.352  small_net 0.327  transformer 0.287  | against classical -43.4% [-46, -41], against the small network -12.1% [-15, -9]  (824 quakes, 7002 places)
+  deep (over 60 km)    classical 0.530  neighbours 0.362  classical+ 0.338  small_net 0.318  transformer 0.280  | against classical -47.2% [-50, -45], against the small network -12.1% [-16, -9]  (671 quakes, 4997 places)
+  shallow              classical 0.453  neighbours 0.439  classical+ 0.389  small_net 0.348  transformer 0.306  | against classical -32.4% [-38, -27], against the small network -11.9% [-16, -8]  (153 quakes, 2005 places)
+  above 4.5            classical 0.423  neighbours 0.447  classical+ 0.368  small_net 0.328  transformer 0.332  | against classical -21.7% [-32, -11], against the small network  +1.0% [-7, +9]  (31 quakes, 454 places)
+  above 5              classical 0.389  neighbours 0.505  classical+ 0.377  small_net 0.288  transformer 0.279  | against classical -28.3% [-40, -11], against the small network  -3.3% [-16, +12]  (9 quakes, 128 places)
+with station memory:
+  all                  classical 0.355  small_net 0.282  transformer 0.276  | against classical -22.2% [-25, -19], against the small network  -2.1% [-5, +1]  (824 quakes, 7002 places)
+  deep (over 60 km)    classical 0.354  small_net 0.266  transformer 0.275  | against classical -22.3% [-26, -19], against the small network  +3.2% [+0, +6]  (671 quakes, 4997 places)
+  shallow              classical 0.360  small_net 0.323  transformer 0.281  | against classical -21.9% [-29, -15], against the small network -12.9% [-17, -8]  (153 quakes, 2005 places)
+  above 4.5            classical 0.391  small_net 0.370  transformer 0.330  | against classical -15.5% [-26, -5], against the small network -10.8% [-18, -4]  (31 quakes, 454 places)
+  above 5              classical 0.385  small_net 0.325  transformer 0.277  | against classical -27.9% [-38, -13], against the small network -14.7% [-25, -4]  (9 quakes, 128 places)
+each model alone against classical: -42.2%  -41.2%  -43.6%  -38.5%  -42.0%
+  all                  magnitude: classical 0.402, transformer 0.298 (on average -0.20)   location, km: classical 15.2, transformer 15.5
+  deep (over 60 km)    magnitude: classical 0.427, transformer 0.308 (on average -0.25)   location, km: classical 16.8, transformer 17.1
+  shallow              magnitude: classical 0.291, transformer 0.252 (on average +0.02)   location, km: classical 6.8, transformer 6.7
+  above 4.5            magnitude: classical 0.316, transformer 0.311 (on average -0.26)   location, km: classical 15.7, transformer 15.5
+  above 5              magnitude: classical 0.317, transformer 0.242 (on average -0.06)   location, km: classical 11.5, transformer 11.2
+  90% interval: shaking raw 90%, widened 97%, with memory 91%; magnitude raw 77%, widened 89%  | predicted minus true shaking, on average: -0.046, with memory -0.046
+  above 10 cm/s2 (64 places), caught / false alarms: plum 23 / 9   classical 29 / 19   small_net 41 / 10   transformer 41 / 6   transformer with memory 39 / 9
+
+=== romania, with station, 10 s: shaking error ===
+without memory:
+  all                  classical 0.502  neighbours 0.325  classical+ 0.317  small_net 0.241  transformer 0.264  | against classical -47.3% [-50, -45], against the small network  +9.5% [+6, +13]  (824 quakes, 6313 places)
+  deep (over 60 km)    classical 0.532  neighbours 0.291  classical+ 0.307  small_net 0.220  transformer 0.268  | against classical -49.7% [-52, -47], against the small network +21.8% [+17, +27]  (671 quakes, 4568 places)
+  shallow              classical 0.422  neighbours 0.416  classical+ 0.341  small_net 0.298  transformer 0.255  | against classical -39.6% [-44, -35], against the small network -14.5% [-18, -11]  (153 quakes, 1745 places)
+  above 4.5            classical 0.403  neighbours 0.402  classical+ 0.330  small_net 0.283  transformer 0.314  | against classical -22.0% [-31, -11], against the small network +11.1% [-1, +27]  (31 quakes, 433 places)
+  above 5              classical 0.353  neighbours 0.394  classical+ 0.361  small_net 0.252  transformer 0.291  | against classical -17.7% [-35, +9], against the small network +15.4% [-3, +43]  (9 quakes, 124 places)
+with station memory:
+  all                  classical 0.336  small_net 0.225  transformer 0.246  | against classical -26.7% [-29, -24], against the small network  +9.4% [+6, +13]  (824 quakes, 6313 places)
+  deep (over 60 km)    classical 0.338  small_net 0.207  transformer 0.250  | against classical -25.9% [-29, -23], against the small network +21.0% [+17, +26]  (671 quakes, 4568 places)
+  shallow              classical 0.330  small_net 0.273  transformer 0.235  | against classical -28.9% [-34, -24], against the small network -13.8% [-18, -10]  (153 quakes, 1745 places)
+  above 4.5            classical 0.379  small_net 0.283  transformer 0.285  | against classical -24.8% [-33, -16], against the small network  +0.8% [-8, +12]  (31 quakes, 433 places)
+  above 5              classical 0.385  small_net 0.239  transformer 0.253  | against classical -34.2% [-44, -20], against the small network  +5.8% [-4, +20]  (9 quakes, 124 places)
+  all                  magnitude: classical 0.383, transformer 0.293 (on average -0.23)   location, km: classical 12.5, transformer 12.6
+  deep (over 60 km)    magnitude: classical 0.417, transformer 0.321 (on average -0.28)   location, km: classical 14.6, transformer 14.8
+  shallow              magnitude: classical 0.232, transformer 0.173 (on average -0.02)   location, km: classical 4.6, transformer 4.7
+  above 4.5            magnitude: classical 0.293, transformer 0.269 (on average -0.22)   location, km: classical 9.4, transformer 9.1
+  above 5              magnitude: classical 0.290, transformer 0.221 (on average -0.07)   location, km: classical 9.4, transformer 9.1
+  90% interval: shaking raw 85%, widened 91%, with memory 89%; magnitude raw 71%, widened 85%  | predicted minus true shaking, on average: -0.104, with memory -0.057
+  above 10 cm/s2 (52 places), caught / false alarms: plum 25 / 9   classical 28 / 16   small_net 38 / 5   transformer 28 / 2   transformer with memory 34 / 3
+
+=== romania, with station, 20 s: shaking error ===
+without memory:
+  all                  classical 0.442  neighbours 0.303  classical+ 0.345  small_net 0.229  transformer 0.226  | against classical -48.8% [-52, -45], against the small network  -1.3% [-5, +2]  (824 quakes, 2590 places)
+  deep (over 60 km)    classical 0.468  neighbours 0.275  classical+ 0.367  small_net 0.210  transformer 0.226  | against classical -51.6% [-55, -48], against the small network  +7.9% [+3, +13]  (671 quakes, 1428 places)
+  shallow              classical 0.410  neighbours 0.337  classical+ 0.318  small_net 0.252  transformer 0.225  | against classical -45.0% [-51, -38], against the small network -10.7% [-15, -5]  (153 quakes, 1162 places)
+  above 4.5            classical 0.435  neighbours 0.365  classical+ 0.327  small_net 0.282  transformer 0.264  | against classical -39.3% [-47, -32], against the small network  -6.3% [-15, +6]  (31 quakes, 208 places)
+  above 5              classical 0.400  neighbours 0.368  classical+ 0.310  small_net 0.264  transformer 0.267  | against classical -33.4% [-48, -13], against the small network  +1.1% [-15, +31]  (9 quakes, 50 places)
+with station memory:
+  all                  classical 0.358  small_net 0.224  transformer 0.214  | against classical -40.2% [-44, -36], against the small network  -4.2% [-8, -1]  (824 quakes, 2590 places)
+  deep (over 60 km)    classical 0.379  small_net 0.201  transformer 0.215  | against classical -43.3% [-47, -39], against the small network  +6.7% [+3, +11]  (671 quakes, 1428 places)
+  shallow              classical 0.332  small_net 0.251  transformer 0.213  | against classical -35.8% [-42, -29], against the small network -15.0% [-20, -9]  (153 quakes, 1162 places)
+  above 4.5            classical 0.381  small_net 0.317  transformer 0.260  | against classical -31.9% [-41, -20], against the small network -18.0% [-25, -8]  (31 quakes, 208 places)
+  above 5              classical 0.358  small_net 0.282  transformer 0.263  | against classical -26.7% [-46, +21], against the small network  -6.7% [-16, +8]  (9 quakes, 50 places)
+  all                  magnitude: classical 0.357, transformer 0.259 (on average -0.22)   location, km: classical 12.1, transformer 12.2
+  deep (over 60 km)    magnitude: classical 0.392, transformer 0.286 (on average -0.26)   location, km: classical 14.5, transformer 14.9
+  shallow              magnitude: classical 0.203, transformer 0.141 (on average -0.01)   location, km: classical 4.3, transformer 4.3
+  above 4.5            magnitude: classical 0.246, transformer 0.168 (on average -0.11)   location, km: classical 6.5, transformer 6.3
+  above 5              magnitude: classical 0.282, transformer 0.164 (on average +0.00)   location, km: classical 6.2, transformer 6.0
+  90% interval: shaking raw 86%, widened 88%, with memory 88%; magnitude raw 74%, widened 87%  | predicted minus true shaking, on average: -0.088, with memory -0.070
+  above 10 cm/s2 (14 places), caught / false alarms: plum 4 / 1   classical 0 / 2   small_net 9 / 2   transformer 5 / 0   transformer with memory 6 / 0
+
+=== romania, WITHOUT station, 1 s: shaking error ===
+without memory:
+  all                  classical 0.885  neighbours 0.607  classical+ 0.592  small_net 0.695  transformer 0.517  | against classical -41.6% [-44, -39], against the small network -25.7% [-29, -22]  (824 quakes, 3093 places)
+  deep (over 60 km)    classical 0.900  neighbours 0.631  classical+ 0.632  small_net 0.778  transformer 0.537  | against classical -40.3% [-43, -37], against the small network -30.9% [-34, -28]  (671 quakes, 2242 places)
+  shallow              classical 0.846  neighbours 0.545  classical+ 0.485  small_net 0.476  transformer 0.462  | against classical -45.4% [-52, -38], against the small network  -3.0% [-10, +5]  (153 quakes, 851 places)
+  above 4.5            classical 0.862  neighbours 0.542  classical+ 0.554  small_net 0.622  transformer 0.436  | against classical -49.5% [-61, -35], against the small network -29.9% [-42, -16]  (31 quakes, 190 places)
+  above 5              classical 0.843  neighbours 0.709  classical+ 0.634  small_net 0.614  transformer 0.473  | against classical -43.9% [-67, -8], against the small network -23.1% [-48, +5]  (9 quakes, 56 places)
+with station memory:
+  all                  classical 0.791  small_net 0.641  transformer 0.501  | against classical -36.7% [-40, -34], against the small network -21.9% [-25, -19]  (824 quakes, 3093 places)
+  deep (over 60 km)    classical 0.758  small_net 0.647  transformer 0.515  | against classical -32.0% [-35, -29], against the small network -20.3% [-24, -17]  (671 quakes, 2242 places)
+  shallow              classical 0.879  small_net 0.624  transformer 0.461  | against classical -47.5% [-53, -42], against the small network -26.0% [-33, -18]  (153 quakes, 851 places)
+  above 4.5            classical 1.007  small_net 1.029  transformer 0.545  | against classical -45.9% [-58, -32], against the small network -47.0% [-56, -38]  (31 quakes, 190 places)
+  above 5              classical 1.047  small_net 1.153  transformer 0.565  | against classical -46.0% [-68, -13], against the small network -51.0% [-67, -33]  (9 quakes, 56 places)
+no station within 1 km: classical 0.849  small_net 0.611  transformer 0.528  | against classical -37.9% [-41, -35], against the small network -13.7% [-17, -11]  (2691 places)
+  all                  magnitude: classical 0.875, transformer 0.336 (on average +0.00)   location, km: classical 21.0, transformer 21.6
+  deep (over 60 km)    magnitude: classical 0.915, transformer 0.322 (on average -0.06)   location, km: classical 19.9, transformer 20.6
+  shallow              magnitude: classical 0.697, transformer 0.402 (on average +0.29)   location, km: classical 33.9, transformer 34.3
+  above 4.5            magnitude: classical 1.069, transformer 0.347 (on average -0.31)   location, km: classical 21.3, transformer 21.3
+  above 5              magnitude: classical 1.065, transformer 0.331 (on average -0.33)   location, km: classical 19.4, transformer 19.5
+  90% interval: shaking raw 90%, widened 98%, with memory 90%; magnitude raw 87%, widened 97%  | predicted minus true shaking, on average: +0.129, with memory -0.122
+  above 10 cm/s2 (24 places), caught / false alarms: plum 0 / 1   classical 3 / 24   small_net 3 / 5   transformer 8 / 8   transformer with memory 1 / 1
+
+=== romania, WITHOUT station, 3 s: shaking error ===
+without memory:
+  all                  classical 0.712  neighbours 0.555  classical+ 0.543  small_net 0.600  transformer 0.445  | against classical -37.5% [-41, -34], against the small network -25.9% [-29, -22]  (824 quakes, 2781 places)
+  deep (over 60 km)    classical 0.700  neighbours 0.559  classical+ 0.567  small_net 0.651  transformer 0.443  | against classical -36.8% [-40, -33], against the small network -32.0% [-36, -28]  (671 quakes, 1946 places)
+  shallow              classical 0.741  neighbours 0.545  classical+ 0.486  small_net 0.481  transformer 0.450  | against classical -39.3% [-46, -31], against the small network  -6.4% [-12, -0]  (153 quakes, 835 places)
+  above 4.5            classical 0.615  neighbours 0.520  classical+ 0.490  small_net 0.507  transformer 0.430  | against classical -30.1% [-43, -16], against the small network -15.2% [-24, -6]  (31 quakes, 181 places)
+  above 5              classical 0.572  neighbours 0.622  classical+ 0.488  small_net 0.470  transformer 0.393  | against classical -31.3% [-44, -9], against the small network -16.3% [-27, -7]  (9 quakes, 51 places)
+with station memory:
+  all                  classical 0.644  small_net 0.567  transformer 0.447  | against classical -30.6% [-34, -27], against the small network -21.2% [-24, -18]  (824 quakes, 2781 places)
+  deep (over 60 km)    classical 0.597  small_net 0.570  transformer 0.447  | against classical -25.1% [-29, -21], against the small network -21.6% [-25, -18]  (671 quakes, 1946 places)
+  shallow              classical 0.753  small_net 0.560  transformer 0.447  | against classical -40.6% [-47, -33], against the small network -20.2% [-27, -13]  (153 quakes, 835 places)
+  above 4.5            classical 0.711  small_net 0.799  transformer 0.473  | against classical -33.4% [-48, -17], against the small network -40.7% [-49, -32]  (31 quakes, 181 places)
+  above 5              classical 0.652  small_net 0.705  transformer 0.419  | against classical -35.7% [-49, -14], against the small network -40.5% [-46, -29]  (9 quakes, 51 places)
+no station within 1 km: classical 0.689  small_net 0.538  transformer 0.467  | against classical -32.1% [-36, -28], against the small network -13.1% [-16, -10]  (2411 places)
+  all                  magnitude: classical 0.667, transformer 0.318 (on average -0.08)   location, km: classical 21.0, transformer 21.4
+  deep (over 60 km)    magnitude: classical 0.686, transformer 0.309 (on average -0.14)   location, km: classical 20.6, transformer 20.9
+  shallow              magnitude: classical 0.583, transformer 0.356 (on average +0.21)   location, km: classical 27.2, transformer 26.8
+  above 4.5            magnitude: classical 0.620, transformer 0.327 (on average -0.28)   location, km: classical 21.3, transformer 21.0
+  above 5              magnitude: classical 0.466, transformer 0.213 (on average -0.12)   location, km: classical 21.4, transformer 21.4
+  90% interval: shaking raw 88%, widened 98%, with memory 91%; magnitude raw 83%, widened 93%  | predicted minus true shaking, on average: +0.010, with memory -0.106
+  above 10 cm/s2 (20 places), caught / false alarms: plum 2 / 1   classical 5 / 9   small_net 6 / 8   transformer 8 / 8   transformer with memory 8 / 5
+
+=== romania, WITHOUT station, 5 s: shaking error ===
+without memory:
+  all                  classical 0.599  neighbours 0.523  classical+ 0.494  small_net 0.525  transformer 0.413  | against classical -31.0% [-34, -27], against the small network -21.2% [-25, -18]  (824 quakes, 2667 places)
+  deep (over 60 km)    classical 0.616  neighbours 0.523  classical+ 0.513  small_net 0.561  transformer 0.415  | against classical -32.6% [-36, -29], against the small network -26.0% [-30, -22]  (671 quakes, 1846 places)
+  shallow              classical 0.561  neighbours 0.523  classical+ 0.450  small_net 0.444  transformer 0.409  | against classical -27.0% [-35, -18], against the small network  -7.8% [-14, -2]  (153 quakes, 821 places)
+  above 4.5            classical 0.468  neighbours 0.508  classical+ 0.420  small_net 0.414  transformer 0.379  | against classical -19.0% [-32, -5], against the small network  -8.4% [-17, -0]  (31 quakes, 177 places)
+  above 5              classical 0.504  neighbours 0.650  classical+ 0.456  small_net 0.427  transformer 0.365  | against classical -27.5% [-47, -2], against the small network -14.5% [-23, -3]  (9 quakes, 49 places)
+with station memory:
+  all                  classical 0.557  small_net 0.502  transformer 0.422  | against classical -24.2% [-28, -20], against the small network -15.9% [-19, -13]  (824 quakes, 2667 places)
+  deep (over 60 km)    classical 0.538  small_net 0.499  transformer 0.427  | against classical -20.6% [-25, -16], against the small network -14.4% [-18, -11]  (671 quakes, 1846 places)
+  shallow              classical 0.600  small_net 0.508  transformer 0.410  | against classical -31.6% [-39, -23], against the small network -19.2% [-26, -12]  (153 quakes, 821 places)
+  above 4.5            classical 0.541  small_net 0.624  transformer 0.429  | against classical -20.8% [-35, -5], against the small network -31.3% [-41, -22]  (31 quakes, 177 places)
+  above 5              classical 0.606  small_net 0.625  transformer 0.409  | against classical -32.5% [-50, -12], against the small network -34.5% [-43, -24]  (9 quakes, 49 places)
+no station within 1 km: classical 0.570  small_net 0.475  transformer 0.436  | against classical -23.6% [-27, -20], against the small network  -8.2% [-11, -5]  (2297 places)
+each model alone against classical: -30.1%  -30.6%  -29.9%  -28.1%  -28.1%
+  all                  magnitude: classical 0.527, transformer 0.302 (on average -0.10)   location, km: classical 19.4, transformer 19.6
+  deep (over 60 km)    magnitude: classical 0.555, transformer 0.296 (on average -0.16)   location, km: classical 20.6, transformer 20.8
+  shallow              magnitude: classical 0.404, transformer 0.331 (on average +0.17)   location, km: classical 11.8, transformer 11.7
+  above 4.5            magnitude: classical 0.391, transformer 0.295 (on average -0.26)   location, km: classical 15.1, transformer 15.2
+  above 5              magnitude: classical 0.389, transformer 0.279 (on average -0.15)   location, km: classical 12.7, transformer 12.3
+  90% interval: shaking raw 88%, widened 98%, with memory 90%; magnitude raw 82%, widened 93%  | predicted minus true shaking, on average: -0.032, with memory -0.112
+  above 10 cm/s2 (19 places), caught / false alarms: plum 4 / 4   classical 7 / 8   small_net 8 / 5   transformer 11 / 4   transformer with memory 8 / 3
+
+=== romania, WITHOUT station, 10 s: shaking error ===
+without memory:
+  all                  classical 0.548  neighbours 0.469  classical+ 0.458  small_net 0.436  transformer 0.393  | against classical -28.3% [-32, -24], against the small network  -9.9% [-13, -7]  (824 quakes, 2437 places)
+  deep (over 60 km)    classical 0.585  neighbours 0.455  classical+ 0.474  small_net 0.445  transformer 0.405  | against classical -30.9% [-35, -27], against the small network  -9.1% [-13, -5]  (671 quakes, 1689 places)
+  shallow              classical 0.465  neighbours 0.499  classical+ 0.421  small_net 0.416  transformer 0.367  | against classical -21.1% [-29, -13], against the small network -11.8% [-16, -8]  (153 quakes, 748 places)
+  above 4.5            classical 0.420  neighbours 0.524  classical+ 0.376  small_net 0.351  transformer 0.373  | against classical -11.1% [-25, +4], against the small network  +6.3% [-4, +20]  (31 quakes, 173 places)
+  above 5              classical 0.458  neighbours 0.635  classical+ 0.404  small_net 0.368  transformer 0.374  | against classical -18.3% [-40, +13], against the small network  +1.7% [-15, +22]  (9 quakes, 49 places)
+with station memory:
+  all                  classical 0.509  small_net 0.420  transformer 0.399  | against classical -21.6% [-25, -18], against the small network  -5.0% [-8, -2]  (824 quakes, 2437 places)
+  deep (over 60 km)    classical 0.504  small_net 0.410  transformer 0.411  | against classical -18.4% [-23, -14], against the small network  +0.4% [-3, +4]  (671 quakes, 1689 places)
+  shallow              classical 0.519  small_net 0.441  transformer 0.370  | against classical -28.8% [-36, -21], against the small network -16.2% [-21, -11]  (153 quakes, 748 places)
+  above 4.5            classical 0.520  small_net 0.484  transformer 0.389  | against classical -25.1% [-39, -10], against the small network -19.6% [-28, -10]  (31 quakes, 173 places)
+  above 5              classical 0.566  small_net 0.463  transformer 0.385  | against classical -32.0% [-52, -8], against the small network -16.7% [-26, -6]  (9 quakes, 49 places)
+no station within 1 km: classical 0.518  small_net 0.418  transformer 0.412  | against classical -20.4% [-24, -17], against the small network  -1.3% [-4, +1]  (2105 places)
+  all                  magnitude: classical 0.476, transformer 0.295 (on average -0.15)   location, km: classical 17.8, transformer 18.1
+  deep (over 60 km)    magnitude: classical 0.514, transformer 0.308 (on average -0.21)   location, km: classical 19.4, transformer 19.8
+  shallow              magnitude: classical 0.311, transformer 0.237 (on average +0.11)   location, km: classical 7.1, transformer 6.9
+  above 4.5            magnitude: classical 0.313, transformer 0.296 (on average -0.25)   location, km: classical 12.2, transformer 12.0
+  above 5              magnitude: classical 0.367, transformer 0.301 (on average -0.17)   location, km: classical 12.7, transformer 12.4
+  90% interval: shaking raw 85%, widened 95%, with memory 90%; magnitude raw 76%, widened 88%  | predicted minus true shaking, on average: -0.090, with memory -0.109
+  above 10 cm/s2 (18 places), caught / false alarms: plum 6 / 3   classical 7 / 10   small_net 10 / 3   transformer 10 / 3   transformer with memory 10 / 3
+
+=== romania, WITHOUT station, 20 s: shaking error ===
+without memory:
+  all                  classical 0.479  neighbours 0.499  classical+ 0.536  small_net 0.414  transformer 0.404  | against classical -15.7% [-20, -11], against the small network  -2.4% [-6, +1]  (824 quakes, 1050 places)
+  deep (over 60 km)    classical 0.537  neighbours 0.515  classical+ 0.647  small_net 0.437  transformer 0.458  | against classical -14.8% [-20, -9], against the small network  +4.8% [+1, +9]  (671 quakes, 561 places)
+  shallow              classical 0.412  neighbours 0.481  classical+ 0.408  small_net 0.387  transformer 0.342  | against classical -17.0% [-23, -11], against the small network -11.8% [-16, -8]  (153 quakes, 489 places)
+  above 4.5            classical 0.475  neighbours 0.559  classical+ 0.457  small_net 0.467  transformer 0.419  | against classical -11.7% [-25, +1], against the small network -10.2% [-17, +0]  (31 quakes, 89 places)
+  above 5              classical 0.367  neighbours 0.512  classical+ 0.345  small_net 0.339  transformer 0.306  | against classical -16.7% [-30, +12], against the small network  -9.8% [-25, +10]  (9 quakes, 21 places)
+with station memory:
+  all                  classical 0.533  small_net 0.413  transformer 0.414  | against classical -22.4% [-26, -18], against the small network  +0.4% [-3, +4]  (824 quakes, 1050 places)
+  deep (over 60 km)    classical 0.578  small_net 0.435  transformer 0.474  | against classical -18.0% [-23, -12], against the small network  +9.1% [+5, +14]  (671 quakes, 561 places)
+  shallow              classical 0.482  small_net 0.387  transformer 0.345  | against classical -28.4% [-35, -22], against the small network -10.8% [-15, -6]  (153 quakes, 489 places)
+  above 4.5            classical 0.566  small_net 0.480  transformer 0.441  | against classical -22.0% [-35, -9], against the small network  -8.1% [-16, +5]  (31 quakes, 89 places)
+  above 5              classical 0.455  small_net 0.346  transformer 0.310  | against classical -31.9% [-48, +1], against the small network -10.4% [-27, +17]  (9 quakes, 21 places)
+no station within 1 km: classical 0.476  small_net 0.415  transformer 0.405  | against classical -14.8% [-19, -11], against the small network  -2.3% [-5, +1]  (1044 places)
+  all                  magnitude: classical 0.444, transformer 0.252 (on average -0.15)   location, km: classical 16.5, transformer 16.8
+  deep (over 60 km)    magnitude: classical 0.488, transformer 0.271 (on average -0.20)   location, km: classical 18.8, transformer 19.3
+  shallow              magnitude: classical 0.252, transformer 0.171 (on average +0.05)   location, km: classical 5.5, transformer 5.5
+  above 4.5            magnitude: classical 0.286, transformer 0.188 (on average -0.13)   location, km: classical 7.4, transformer 7.2
+  above 5              magnitude: classical 0.304, transformer 0.161 (on average +0.00)   location, km: classical 4.2, transformer 4.0
+  90% interval: shaking raw 84%, widened 90%, with memory 87%; magnitude raw 79%, widened 89%  | predicted minus true shaking, on average: -0.166, with memory -0.196
+  above 10 cm/s2 (5 places), caught / false alarms: plum 1 / 1   classical 0 / 0   small_net 0 / 1   transformer 1 / 1   transformer with memory 1 / 0

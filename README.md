@@ -1,6 +1,11 @@
 <div align="center">
 
-# Foreshake
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/logo-dark.svg" />
+    <img alt="Foreshake" src=".github/logo-light.svg" width="380" />
+  </picture>
+</h1>
 
 **Earthquake early warning with a transformer,<br />
 tested on two countries it was never trained on.**
@@ -18,11 +23,19 @@ where the quake is, how big it is and how hard the ground will shake further awa
 answer as the waves reach more stations.
 
 I wanted to know if a model trained in some countries can warn one it has never seen. Romania, where I
-live, had nine quakes above magnitude 5 in the 840 I could use since 2012, which is far too few to
+live, had nine quakes above magnitude 5 in the 824 I could use since 2012, which is far too few to
 train on. So the model learns from about 7,000 quakes in New Zealand, California, Italy and Chile, and
 Romania and Alaska were kept out until the final tests.
 
-The model is finished and both tests have been run. An interactive 3D demo comes next.
+The model is finished and both tests have been run.
+
+**[Open the site](https://andrewtechtips.github.io/foreshake/)** to follow one earthquake from the fault to
+Bucharest, replay five real ones second by second, switch stations off and see what the model would have
+said without them. You can also pick a place in Romania and see how many seconds of warning it would get, or
+guess the magnitude of ten quakes from their first five seconds and compare yourself with the model. The [research notes](https://andrewtechtips.github.io/foreshake/research/) are there too,
+including the ideas that didn't work.
+
+[![A wave from an earthquake under Vrancea reaching the stations](web/public/card.jpg)](https://andrewtechtips.github.io/foreshake/)
 
 ## Results
 
@@ -31,10 +44,10 @@ error of 0.3 means being off by a factor of two.
 
 | | Classical method | Small network, no attention | **Foreshake** |
 |---|---|---|---|
-| **Romania**, 840 quakes | | | |
-| Shaking, at a station | 0.521 | 0.328 | **0.291** |
-| Shaking, where there is no station | 0.613 | 0.538 | **0.411** |
-| Magnitude | 0.413 | n/a | **0.305** |
+| **Romania**, 824 quakes | | | |
+| Shaking, at a station | 0.508 | 0.327 | **0.287** |
+| Shaking, where there is no station | 0.599 | 0.525 | **0.413** |
+| Magnitude | 0.402 | n/a | **0.298** |
 | **Alaska**, 1,334 quakes | | | |
 | Shaking, at a station | 0.530 | 0.341 | 0.336 |
 | Shaking, where there is no station | 0.669 | 0.423 | **0.395** |
@@ -46,10 +59,19 @@ some of that.
 
 ### Where it falls short
 
-I wrote three pass conditions before each test and ran each test once. The model met two of three both
-times. In Romania its 90% intervals were too wide and held the true value 97% of the time. In Alaska it
-only tied with the small network on deep quakes.
+I wrote three pass conditions before each test. The model met two of three both times. In Romania its
+90% intervals were too wide and held the true value 97% of the time. In Alaska it only tied with the
+small network on deep quakes.
 
+I meant to run each test once, but had to repeat Romania. Two of its stations, PLOR and PLOR4, turned
+out to be the same recording under two names, so the model sometimes had the answer for a place next to
+it. The table has the numbers without the copy. The first run gave 0.291 at a station and 0.411 where
+there is none, and it passed and failed the same conditions.
+
+- Romania's result without a station still looks better than it should. Up to seven instruments stand
+  within a kilometre of each other at Ploștina, in Vrancea. Leaving out every place with another
+  instrument that close, the gain over the classical method drops from 31% to 24%. The other regions
+  barely change.
 - At ten seconds the small network does better on deep Romanian quakes, with an error of 0.22
   against 0.27.
 - It locates quakes no better than the classical method. The median error at five seconds is 16 km in
@@ -99,9 +121,25 @@ uv run python -m foreshake.train --name final --physics --peaks --attention lear
 uv run python -m foreshake.evaluate final_0
 ```
 
+### The site
+
+It is in [`web/`](web/): React, TypeScript and three.js, built into plain HTML files, so it needs no server. The
+answers it shows were computed once by the scripts in [`scripts/`](scripts/).
+
+```bash
+cd web && npm ci
+npm run dev                             # http://localhost:5181
+npm test                                # the clock, the map, the sun, the wave times
+# every page in Chrome, on a computer and on a phone screen
+SITE_BASE=/foreshake/ npm run build && npm run test:pages
+SITE_BASE=/foreshake/ npm run cards     # the pictures shown when a link is shared
+```
+
 ## Data
 
-Signals come straight from the public servers of the networks below and are not republished here.
+Signals come straight from the public servers of the networks below. The full recordings are not republished
+here. The site has short pieces of sixteen quakes, which belong to these networks and are not covered by the MIT
+licence.
 
 | Region | Network |
 |---|---|
@@ -112,12 +150,24 @@ Signals come straight from the public servers of the networks below and are not 
 | Romania | [Romanian Seismic Network](https://doi.org/10.7914/SN/RO), National Institute for Earth Physics |
 | Alaska | [Alaska Geophysical Network](https://doi.org/10.7914/SN/AK) and [AV](https://doi.org/10.7914/SN/AV), [AT](https://doi.org/10.7914/SN/AT), [II](https://doi.org/10.7914/SN/II), [IU](https://doi.org/10.7914/SN/IU), through EarthScope |
 
-Earthquake lists come from the same institutions, and from the [USGS](https://earthquake.usgs.gov/) for Chile and Alaska.
+Earthquake lists come from the same institutions, and from the [USGS](https://earthquake.usgs.gov/) for Chile and Alaska
+and for the Vrancea quakes of 1977, 1986 and 1990 on the site.
+
+The map on the site is put together by [`scripts/land.py`](scripts/land.py) from four sources, which keep
+their own licences:
+
+- mountains and sea depth: [ETOPO 2022](https://doi.org/10.25921/fd45-gt74), NOAA
+- colours: [Sentinel-2 cloudless 2016](https://s2maps.eu) by EOX IT Services GmbH (contains modified Copernicus
+  Sentinel data 2016 & 2017), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with the tone changed
+- city lights: [Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps), NASA,
+  through its Global Imagery Browse Services
+- rivers and lakes in Romania: [ESA WorldCover 2021](https://esa-worldcover.org/en) (© ESA WorldCover project,
+  contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium), CC BY 4.0
 
 ## Contact
 
-**Andrei Condrea** · [condrea.andrey777@gmail.com](mailto:condrea.andrey777@gmail.com) ·
-[LinkedIn](https://www.linkedin.com/in/andrei-condrea-b32148346) ·
-[Portfolio](https://andrewtechtips.github.io/Portfolio-Website/)
+Andrei Condrea, [condrea.andrey777@gmail.com](mailto:condrea.andrey777@gmail.com). I'm also on
+[LinkedIn](https://www.linkedin.com/in/andrei-condrea-b32148346), and my other projects are in my
+[portfolio](https://andrewtechtips.github.io/Portfolio-Website/).
 
 [MIT licence](LICENSE)

@@ -111,8 +111,12 @@ test('every link inside the site leads somewhere', async ({ page, request }) => 
   const links = new Set<string>()
   for (const path of pages) {
     await page.goto(path)
-    for (const a of await page.locator('a[href^="/"]').all())
-      links.add((await a.getAttribute('href'))!)
+    // all at once: one question at a time takes too long while the 3D view is drawn without a graphics card
+    const here = await page
+      .locator('a[href^="/"]')
+      .evaluateAll((all) => all.map((a) => a.getAttribute('href')!))
+    expect(here.length, path).toBeGreaterThan(5)
+    for (const link of here) links.add(link)
   }
   for (const link of links) expect((await request.get(link)).status(), link).toBe(200)
 })

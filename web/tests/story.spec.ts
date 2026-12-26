@@ -47,13 +47,15 @@ test('the seismogram at the edge scrolls the story', async ({ page }, { project 
   }
   // a press near a mark goes to its screen
   const bucharest = beats.findIndex((b) => b.mark === 'Bucharest')
-  const [, y] = await middle(bar.locator('[data-mark]').nth(bucharest))
+  const mark = bar.locator('[data-mark]').nth(bucharest)
+  const [, y] = await middle(mark)
   const [x] = await middle(pen)
   await page.mouse.move(x, y + 5)
   await expect(bar.getByText('Bucharest', { exact: true })).toHaveCSS('opacity', '1')
   await page.mouse.click(x, y + 5)
   await expect(page.locator('[data-words]').nth(bucharest)).toHaveCSS('opacity', '1')
-  await expect.poll(async () => Math.abs((await middle(pen))[1] - y)).toBeLessThan(1.5)
+  const apart = async () => Math.abs((await middle(pen))[1] - (await middle(mark))[1])
+  await expect.poll(apart).toBeLessThan(1.5)
   // and the pen follows the mouse to the end of the page
   await page.mouse.down()
   await page.mouse.move(x, 700, { steps: 4 })

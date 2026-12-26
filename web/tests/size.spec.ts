@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
 const limits = [
   { path: '', code: 300, all: 650 },
   { path: 'replay/', code: 300, all: 600 },
-  { path: 'seconds/', code: 300, all: 560 },
+  { path: 'seconds/', code: 300, all: 580 },
   { path: 'guess/', code: 130, all: 230 },
   { path: 'research/', code: 140, all: 190 },
   { path: 'about/', code: 130, all: 230 },

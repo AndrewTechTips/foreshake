@@ -1,0 +1,32 @@
+import { MoreData } from '~/research/figures/MoreData'
+import { noteMeta } from '~/research/notes'
+
+export const meta = noteMeta('more-data')
+
+My first experiments ran on a small set. I trained the same network on a quarter of it, on half and on all of it, and tested on the same 214 quakes each time.
+
+| Training quakes | Shaking error at 5 s |
+| --------------- | -------------------- |
+| 186             | 0.578                |
+| 372             | 0.498                |
+| 744             | 0.433                |
+
+Four times more data had cut the error by a quarter, and the curve showed no sign of flattening. So I downloaded everything I could: about 14 hours, a little over 13,000 quakes, 10,087 left after cleaning. Then I trained the model again on a tenth of them and on all of them.
+
+<MoreData />
+
+## What went wrong with the forecast
+
+The first test had used quakes from the same countries the network trained on. More data there meant seeing the same stations and the same faults more often, and that helps a lot.
+
+The second test always leaves the tested country out, which is the case I care about. There, the model has to deal with ground it has never seen, and more quakes from other places only help so much. With a station at the spot, ten times more data lowered the error by 5 to 7% depending on the moment. Without one, by 0 to 4%.
+
+What limits it is how different the countries are, more than how many quakes I have from each.
+
+## The same thing with deep quakes
+
+Later I wanted the model to do better on deep quakes, the kind that happen under Vrancea. Before looking for more of them, I tested whether the ones I had were doing anything. I trained with a third of the 349 deep quakes from three regions, then with all of them, and tested on New Zealand.
+
+The error went down by 2.7%. I had written down 3% as the least that would justify another long download, and one of the five training runs had even got worse. So I didn’t download more.
+
+It was a cheap test that saved a lot of time, and I’d do it earlier now: if a third and all of your data give nearly the same answer, the next batch probably won’t change it.

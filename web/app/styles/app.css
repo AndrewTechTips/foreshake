@@ -1,0 +1,854 @@
+@import 'tailwindcss';
+
+/* wide enough to put the text beside the scene instead of under it; the scene uses the same limit */
+@custom-variant beside (@media (min-aspect-ratio: 11/10));
+/* a phone on its side */
+@custom-variant low (@media (max-height: 480px));
+
+/* as wide and as tall as Geologica, so the lines don't break somewhere else when the real one arrives */
+@font-face {
+  font-family: 'While Geologica Loads';
+  src: local('Arial'), local('Roboto');
+  size-adjust: 108.2%;
+  ascent-override: 90%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+@theme {
+  --font-sans: 'Geologica Variable', 'While Geologica Loads', system-ui, sans-serif;
+  --color-mantle: #26351f;
+  --color-bark: #5f6b4e;
+  --color-deep: #172011;
+  --color-soil: #c79a4b;
+  --color-surface: #e3e8e4;
+  --color-wave-p: #cfe9f2;
+  --color-wave-s: #ff7b3a;
+  /* the same colours, dark enough to read on the light pages */
+  --color-bark-deep: #4a5540;
+  --color-blue-deep: #1c627c;
+  --color-orange-deep: #ab400c;
+  --color-soil-deep: #7d560f;
+  --color-paper: #f1f4f1;
+}
+
+html {
+  background: var(--color-mantle);
+  color: var(--color-surface);
+  scrollbar-color: var(--color-bark) var(--color-mantle);
+  -webkit-text-size-adjust: 100%;
+}
+
+html:has(.daylight) {
+  background: var(--color-surface);
+  color: var(--color-mantle);
+  scrollbar-color: var(--color-bark) var(--color-surface);
+}
+
+/* the story has the seismogram in its place; it needs scripts, so without them the usual bar stays */
+@media (scripting: enabled) and (pointer: fine) and (min-width: 768px) {
+  html:has([data-seismogram]) {
+    scrollbar-width: none;
+  }
+}
+
+html[data-end] {
+  background: var(--color-deep);
+}
+
+body {
+  overflow-x: clip;
+  background: var(
+    --color-mantle
+  ); /* html has another colour while the end of the page is in view */
+  /* a phone on its side has its camera there; anything fixed has to stay clear of it on its own */
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+}
+
+.beside-notch {
+  margin-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+}
+
+a,
+button,
+input,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sharp {
+  font-variation-settings: 'SHRP' 100;
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-wave-p);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.daylight :focus-visible {
+  outline-color: var(--color-mantle);
+}
+
+/* the end of every page: the ground, with a step where the fault cut it, 30 degrees like in the logo */
+.ground {
+  --step: 1.75rem;
+  overflow-x: clip; /* the part that slides is wider than the page */
+  /* up to the edges of the screen, also past the camera of a phone */
+  margin-inline: calc(-1 * env(safe-area-inset-left, 0px))
+    calc(-1 * env(safe-area-inset-right, 0px));
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+
+  @media (min-width: 768px) {
+    --step: 3.5rem;
+  }
+
+  :focus-visible {
+    outline-color: var(--color-wave-p);
+  }
+}
+
+/* the part that slid up; it comes from inside the ground, so only its top is ever seen moving */
+.raised {
+  --run: calc(var(--step) * 1.732);
+  position: absolute;
+  top: calc(-1 * var(--step));
+  right: calc(-1 * var(--run));
+  left: calc(42% - var(--run) / 2); /* the cut goes on below, so no corner shows while it settles */
+  height: calc(var(--step) * 1.5);
+  background: var(--color-deep);
+  clip-path: polygon(0 100%, calc(var(--run) * 1.5) 0, 100% 0, 100% 100%);
+}
+
+/* the highest line of the ground, by which the page knows it is in view */
+.end {
+  position: absolute;
+  inset: calc(-1 * var(--step)) 0 0;
+  pointer-events: none;
+}
+
+.raised.whole {
+  transform: translate(calc(-1 * var(--run)), var(--step));
+}
+
+.raised.breaks {
+  animation: fault 1.2s ease-out both;
+}
+
+@keyframes fault {
+  0%,
+  38% {
+    transform: translate(calc(-1 * var(--run)), var(--step));
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6);
+  }
+  48% {
+    transform: translate(calc(0.12 * var(--run)), calc(-0.12 * var(--step)));
+  }
+  62% {
+    transform: translate(calc(-0.05 * var(--run)), calc(0.05 * var(--step)));
+  }
+  78% {
+    transform: translate(calc(0.02 * var(--run)), calc(-0.02 * var(--step)));
+  }
+}
+
+/* the logo: the F stands whole for a moment, slips along its fault, and the letters after it shake in turn */
+.logo {
+  overflow: visible;
+}
+
+.whole path:first-child {
+  transform: translate(-68px, 108px);
+}
+
+.breaks path {
+  animation: shiver 0.65s ease-out both;
+}
+
+.breaks path:first-child {
+  animation: slip 1.2s ease-out both;
+}
+
+.breaks path:nth-child(2) {
+  animation: none;
+}
+
+@keyframes slip {
+  0%,
+  38% {
+    transform: translate(-68px, 108px);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6);
+  }
+  48% {
+    transform: translate(64px, -37px);
+  }
+  62% {
+    transform: translate(-26px, 15px);
+  }
+  78% {
+    transform: translate(10px, -6px);
+  }
+}
+
+@keyframes shiver {
+  15% {
+    transform: translateY(-90px);
+  }
+  38% {
+    transform: translateY(60px);
+  }
+  60% {
+    transform: translateY(-32px);
+  }
+  80% {
+    transform: translateY(12px);
+  }
+}
+
+/* the line under a link is drawn from the left when you point at it */
+.nav-link,
+.underline-link {
+  background: linear-gradient(currentColor, currentColor) 0 85% / 0 1.5px no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.underline-link {
+  background-size: 100% 1px;
+}
+
+.nav-link[aria-current='page'] {
+  background-size: 100% 1.5px;
+}
+
+/* after a tap a phone would leave the line there */
+@media (hover: hover) {
+  .nav-link:hover {
+    background-size: 100% 1.5px;
+  }
+
+  .underline-link:hover {
+    background-size: 100% 2px;
+  }
+}
+
+.city-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform; /* it moves with every frame, and without this the whole screen is painted again */
+  white-space: nowrap;
+  text-shadow:
+    0 0 6px #141c10,
+    0 0 2px #141c10;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(-1 * var(--gap, 12px));
+    width: 4px;
+    height: 4px;
+    translate: 0 -50%;
+    border-radius: 50%;
+    background: var(--color-surface);
+  }
+
+  &[data-flip='yes']::before {
+    left: auto;
+    right: calc(-1 * var(--gap, 12px));
+  }
+}
+
+/* where you stand on the map: the name above, the tip on the place */
+.pin {
+  position: absolute;
+  bottom: 18px;
+  translate: -50% 0;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--color-wave-s);
+  color: #1b1109;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 2px;
+    height: 18px;
+    translate: -50% 0;
+    background: var(--color-wave-s);
+  }
+}
+
+/* a range input whose handle is a line as tall as the picture; only the handle catches the pointer */
+.divider {
+  appearance: none;
+  position: absolute;
+  inset: 0 -22px;
+  width: calc(100% + 44px);
+  height: 100%;
+  background: none;
+  pointer-events: none;
+  outline: none;
+}
+
+.divider::-webkit-slider-runnable-track {
+  height: 100%;
+}
+
+.divider::-moz-range-track {
+  height: 100%;
+}
+
+.divider::-webkit-slider-thumb {
+  appearance: none;
+  pointer-events: auto;
+  width: 44px;
+  height: 100%;
+  cursor: ew-resize;
+  background:
+    radial-gradient(circle at 50% 50%, var(--color-mantle) 0 3px, transparent 4px),
+    radial-gradient(circle at 50% 50%, var(--color-surface) 0 13px, transparent 14px),
+    linear-gradient(var(--color-surface), var(--color-surface)) 50% / 1.5px 100% no-repeat;
+}
+
+.divider::-moz-range-thumb {
+  pointer-events: auto;
+  width: 44px;
+  height: 100%;
+  border: 0;
+  cursor: ew-resize;
+  background:
+    radial-gradient(circle at 50% 50%, var(--color-mantle) 0 3px, transparent 4px),
+    radial-gradient(circle at 50% 50%, var(--color-surface) 0 13px, transparent 14px),
+    linear-gradient(var(--color-surface), var(--color-surface)) 50% / 1.5px 100% no-repeat;
+}
+
+.divider:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-wave-p);
+}
+
+.divider:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--color-wave-p);
+}
+
+/* changing pages: the new one comes up from below, like walking out of the ground */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: 0.45s cubic-bezier(0.5, 0, 0.2, 1) both sink;
+  }
+
+  ::view-transition-new(root) {
+    animation: 0.45s cubic-bezier(0.5, 0, 0.2, 1) both rise;
+  }
+
+  /* a phone can't uncover a whole page smoothly, but it can move one */
+  @media (pointer: coarse) {
+    ::view-transition-new(root) {
+      animation-name: climb;
+    }
+
+    /* the menu stays where it is, or the travelling title would run into it */
+    header {
+      view-transition-name: menu;
+    }
+
+    ::view-transition-group(menu) {
+      animation-duration: 0.45s;
+      animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+    }
+  }
+}
+
+/* seen through the old page, which gets darker without a filter */
+::view-transition-image-pair(root) {
+  background: #000;
+}
+
+/* a title on its way from the list to its page */
+::view-transition-group(.title) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+/* the lines are not equally tall on the two pages, so the letters meet in the middle */
+::view-transition-old(.title),
+::view-transition-new(.title) {
+  inset-block: 0;
+  margin-block: auto;
+}
+
+/* one picture of each all the way, instead of fading between two */
+::view-transition-old(.title),
+::view-transition-new(menu) {
+  animation: none;
+  opacity: 0;
+}
+
+::view-transition-new(.title),
+::view-transition-old(menu) {
+  animation: none;
+  opacity: 1;
+}
+
+/* Safari leaves the new title empty until the end, so there the old one makes the trip */
+@supports (font: -apple-system-body) {
+  ::view-transition-old(.title) {
+    opacity: 1;
+  }
+
+  ::view-transition-new(.title) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes sink {
+  to {
+    transform: translateY(-6%);
+    opacity: 0.75;
+  }
+}
+
+@keyframes climb {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes rise {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* the scrollbar of the story: a thin line on phones, something to drag where there is a mouse */
+.seismogram {
+  position: fixed;
+  top: 0;
+  right: env(safe-area-inset-right, 0px);
+  z-index: 10;
+  width: 14px;
+  height: 100svh;
+  padding-block: 14px;
+  pointer-events: none;
+  user-select: none;
+  touch-action: none;
+
+  canvas {
+    position: absolute;
+    inset: 14px 0;
+    width: 100%;
+    height: calc(100% - 28px);
+  }
+
+  [data-mark],
+  [data-pen],
+  [data-label] {
+    position: absolute;
+    margin-top: 14px;
+  }
+
+  [data-mark] {
+    right: 0;
+    width: 3px;
+    height: 1.5px;
+    translate: 0 -50%;
+    background: var(--color-surface);
+    opacity: 0.6;
+    transition:
+      width 0.2s,
+      opacity 0.2s;
+  }
+
+  [data-pen] {
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 2px;
+    margin-top: 13px;
+    border-radius: 2px;
+    background: var(--color-surface);
+  }
+
+  [data-label] {
+    display: none;
+  }
+
+  @media (pointer: fine) and (min-width: 768px) {
+    width: 40px;
+    pointer-events: auto;
+    cursor: pointer;
+
+    [data-mark] {
+      width: 6px;
+    }
+
+    [data-pen] {
+      right: 12px;
+      width: 16px;
+      height: 16px;
+      margin-top: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--color-mantle) 0 2px, var(--color-surface) 3px);
+      cursor: grab;
+      transition: scale 0.2s;
+    }
+
+    [data-label] {
+      display: block;
+      right: 100%;
+      translate: 0 -50%;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--color-surface);
+      color: var(--color-mantle);
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+    }
+
+    &:hover,
+    &[data-held] {
+      [data-mark] {
+        width: 10px;
+        opacity: 1;
+      }
+
+      [data-near] {
+        width: 16px;
+      }
+
+      [data-pen] {
+        scale: 1.25;
+      }
+
+      [data-label] {
+        opacity: 1;
+      }
+    }
+
+    &[data-held],
+    &[data-held] [data-pen] {
+      cursor: grabbing;
+    }
+  }
+}
+
+/* covers a picture that works as a timeline; the picture draws its own marker */
+.scrub {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.scrub::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 100%;
+  background: none;
+}
+
+.scrub::-webkit-slider-runnable-track {
+  height: 100%;
+}
+
+.scrub::-moz-range-thumb {
+  width: 1px;
+  height: 100%;
+  border: 0;
+  background: none;
+}
+
+.pill {
+  min-height: 2.5rem;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+
+  &:hover {
+    border-color: currentColor;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  &[aria-pressed='true'] {
+    background: var(--color-surface);
+    color: var(--color-mantle);
+    border-color: var(--color-surface);
+  }
+}
+
+.choice {
+  appearance: none;
+  padding-right: 2.5rem;
+  background: var(--color-mantle)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23e3e8e4' stroke-width='1.6'/%3E%3C/svg%3E")
+    right 1rem center / 0.75rem no-repeat;
+}
+
+.no-bar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* research: the title of the row you point at gets its line, like the links in the menu */
+.note-title {
+  background: linear-gradient(currentColor, currentColor) 0 94% / 0 2px no-repeat;
+  transition: background-size 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+a:hover .note-title,
+a:focus-visible .note-title {
+  background-size: 100% 2px;
+}
+
+.prose {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+
+  & > * {
+    max-width: 42rem;
+  }
+
+  & > .wide {
+    max-width: 54rem;
+  }
+
+  & > * + * {
+    margin-top: 1.15em;
+  }
+
+  & > h2 {
+    margin-top: 2.2em;
+    font-size: 1.625rem;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variation-settings: 'SHRP' 100;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  & > h2 + * {
+    margin-top: 0.7em;
+  }
+
+  & > figure {
+    margin-block: 2.2em;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  & > ol {
+    list-style: decimal;
+  }
+
+  & > ul {
+    list-style: disc;
+  }
+
+  & > ul,
+  & > ol {
+    padding-left: 1.2em;
+
+    & > li + li {
+      margin-top: 0.4em;
+    }
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  code {
+    font-size: 0.92em;
+  }
+
+  .scroller {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th {
+    font-weight: 500;
+    text-align: left;
+    vertical-align: bottom;
+  }
+
+  th,
+  td {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-mantle) 22%, transparent);
+    padding: 0.55em 1em 0.55em 0;
+  }
+}
+
+.daylight .pill[aria-pressed='true'],
+.daylight .pill[aria-checked='true'] {
+  background: var(--color-mantle);
+  color: var(--color-surface);
+  border-color: var(--color-mantle);
+}
+
+/* the sliders under the figures */
+.slider {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  background: none;
+  cursor: grab;
+  touch-action: pan-y;
+  outline-offset: -4px;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &::-webkit-slider-runnable-track {
+    height: 2px;
+    background: color-mix(in srgb, currentColor 40%, transparent);
+  }
+
+  &::-moz-range-track {
+    height: 2px;
+    background: color-mix(in srgb, currentColor 40%, transparent);
+  }
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-top: calc(-0.875rem + 1px);
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  &::-moz-range-thumb {
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 0;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+
+.draw-in {
+  stroke-dasharray: 1;
+  animation: draw-in 0.9s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+
+.grow {
+  animation: grow 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.appear {
+  animation: appear 0.6s ease-out both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes draw-in {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* a result on its scale: comes in from where nothing would have been gained */
+.lands {
+  animation: lands 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes lands {
+  from {
+    transform: translateX(var(--from));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .raised.whole,
+  .whole path:first-child {
+    transform: none;
+  }
+
+  .raised.breaks,
+  .lands,
+  .draw-in,
+  .grow,
+  .appear,
+  .breaks path:nth-child(n) {
+    animation: none;
+  }
+}

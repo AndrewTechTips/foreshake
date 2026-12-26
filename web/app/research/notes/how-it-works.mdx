@@ -1,0 +1,103 @@
+import { noteMeta } from '~/research/notes'
+import { Path } from '~/research/figures/Path'
+
+export const meta = noteMeta('how-it-works')
+
+An earthquake sends out two waves that matter here. The P wave is fast and weak. The S wave carries most of the shaking and travels a bit more than half as fast. Early warning lives in the gap between them: stations near the source feel the P wave, a computer works out what is coming, and places further away get told before the S wave reaches them.
+
+Foreshake is the part in the middle. It takes whatever the stations have recorded so far and answers three questions: how large the quake is, where it is, and how hard the ground will shake at any point on the map. It answers again as more signal comes in, and every answer comes with its uncertainty.
+
+## The quakes
+
+The recordings come from public servers in four regions: New Zealand, California, Italy and Chile. I took quakes from 2012 on (2014 in Chile), from magnitude 3 or 4 up depending on the region, and kept every one of the larger ones. Romania and Alaska were downloaded too and put aside for the final tests.
+
+Then most of the work went into cleaning. The rules are the same everywhere and don’t depend on any model:
+
+- A station’s peak shaking is only looked for while the waves of that quake are passing. Before I added this, an aftershock a minute later could end up as the answer.
+- If another quake of about the same size happens within the same minute, both are dropped.
+- Peaks that don’t rise clearly above the noise, or that consist of one stray sample, aren’t used as answers. The model still gets those stations as input, because a live system would too.
+- Stations that always read twenty times too much or too little are removed. There was one, in New Zealand.
+
+Of the 13,292 quakes downloaded for training, 10,087 were left.
+
+## When does the clock start?
+
+A detector runs on each station and compares the last 0.4 seconds with the 4 seconds before. When a station fires, the quake only counts if at least two of its four nearest neighbours also fire, at times a P wave could explain. That moment, at the first station, is second zero.
+
+The model never gets the time or the place of the quake from a catalogue. An earlier version of my code did use the true location when matching detections to quakes. I found it, rebuilt the data and ran the affected experiments again.
+
+It also only sees the past. Everything after the moment of the question is set to zero, and each station is normalised with what it had recorded up to then.
+
+## Starting from the classical answer
+
+Seismologists have done this without neural networks for decades, and I use their method twice: as an opponent, and as a starting point.
+
+1. The location comes from the arrival times, by trying points on a grid.
+2. The magnitude comes from how far the ground moved in the first three seconds of the P wave.
+3. The shaking comes from a formula that grows with magnitude and fades with distance.
+
+The network gets this answer and learns only the correction. Before training, the correction is exactly zero, so it starts out as good as the classical method and can only be judged on what it adds.
+
+## The network
+
+<Path />
+
+Each station’s signal has three components, 50 samples a second. A small convolutional network turns up to 30 seconds of it into a vector of 128 numbers. Next to it go the strength of the signal, when the wave arrived, how fast and how far the ground has moved, and the classical answer for that place.
+
+The transformer then combines the stations, up to 24 of them. It doesn’t care about their order or how many there are, and that is why it can work in a country with a completely different network. For every pair of stations it also gets their relative position and the arrival time, and learns from that who should listen to whom. I had tried to [hand it the physics instead](/research/physics-in-attention), and it did better on its own.
+
+To predict shaking somewhere, that point asks the stations a question the same way they ask each other. The point doesn’t need a station. Cities on this site work exactly like that.
+
+All of it is 1.65 million parameters, which is small. One training run takes about half an hour on a laptop.
+
+## Learning without memorising a country
+
+With four regions, a network can easily learn the map instead of the waves. Three things work against that.
+
+During training, every quake is turned by a random angle and half of the time mirrored, together with its recordings. North doesn’t mean anything to the model.
+
+Up to half of the stations are switched off at random, so it can’t rely on any one of them. The moment of the question is random as well, with early seconds asked about more often.
+
+Most importantly, whenever I measured something, the tested region had been left out of training completely, classical formulas included. For the four training regions that means four separate models. When I say a number is from an unseen country, this is what I mean.
+
+## Saying how sure it is
+
+For every value the network gives a mean and a spread. In training it is penalised for being wrong and also for being too confident or too vague.
+
+On a new country it was still too confident. Its 90% intervals should hold the truth nine times out of ten, and for magnitude they held it 75 to 87% of the time at five seconds. I widen them with a factor measured on the regions it hadn’t seen. That made them about 1.4 to 1.5 times wider at five seconds, sometimes more than needed.
+
+The final answer averages five networks trained from different random starts. One network can be 14 to 17% better or worse than its twin on large quakes purely by luck, so I stopped trusting single runs early on.
+
+## The opponents
+
+Beating the classical method isn’t hard, because it ignores the shaking that has already been measured. So I built stronger opponents: a formula that uses only the neighbours’ shaking, the classical method with the neighbours added, and a small network with the same inputs but no attention.
+
+| Shaking error at 5 s, unseen regions | At a station | Where there is none |
+| ------------------------------------ | ------------ | ------------------- |
+| Classical method                     | 0.480        | 0.533               |
+| Neighbours only                      | 0.490        | 0.564               |
+| Classical and neighbours             | 0.429        | 0.491               |
+| Small network, no attention          | 0.379        | 0.463               |
+| **Foreshake**                        | **0.316**    | **0.410**           |
+
+The errors are in log10 units: 0.3 means being off by a factor of two. Against the strongest opponent the gain is 17% at a station and 11% where there is none. That is about half of what the comparison with the classical method alone would suggest.
+
+## The final tests
+
+When the model was finished I froze it, wrote down three conditions, and ran it on Romania: 824 quakes, most of them deep under Vrancea. Then I did the same with Alaska, 1,334 quakes. Both times it met two conditions out of three. Its intervals were too cautious in Romania, and in Alaska it only tied with the small network on deep quakes.
+
+I meant to run each test once. Romania had to be repeated, because two of its stations turned out to be the same recording under two names, and the model sometimes had the answer for one place sitting right next to it. Without the copy the error at stations went from 0.291 to 0.287, and it passed and failed the same conditions. I report the second run.
+
+## What it can’t do
+
+- It doesn’t locate quakes any better than the classical method. The median error at five seconds is 16 km in Romania and 19 km in Alaska.
+- It underestimates the largest quakes in the first seconds. [There is a note about why](/research/big-quakes-start-small).
+- It has never seen a quiet network. If the detector is wrong at three stations at once, it assumes there is a quake and says about 4.4, although at five seconds it raises an alarm in only 3% of those cases.
+- It trusts broken instruments. A station that suddenly reads twenty times too much spoils the answer around it, so the data has to be watched.
+- The seconds on this site don’t include sending the data to a computer or the alert to people.
+
+## If I started again
+
+I would test for duplicated stations on the first day. I would build the strong opponents before the model, because they changed what I thought was a good result. And I would write the rules for keeping or dropping an idea from the very first experiment. Once I started doing that, most of my ideas turned out not to be worth keeping, and it was much easier to let them go.
+
+The code, the five trained networks and every test are [on GitHub](https://github.com/AndrewTechTips/foreshake).

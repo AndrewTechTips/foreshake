@@ -1,0 +1,30 @@
+import { Twins } from '~/research/figures/Twins'
+import { noteMeta } from '~/research/notes'
+
+export const meta = noteMeta('big-quakes-start-small')
+
+On 30 November 2018 a magnitude 7.1 struck just north of Anchorage, 47 km down. Five seconds after the first station detected it, my model said 6.0. After twenty seconds it said 6.4. A magnitude 7.1 releases about eleven times more energy than a 6.4, so this isn’t a rounding error.
+
+Here are the first three seconds of that quake, next to a smaller one recorded from about the same distance.
+
+<Twins />
+
+## Why it happens
+
+A fault doesn’t slip all at once. The rupture starts at a point and spreads, and for a magnitude 7 it can keep spreading for ten seconds or more. When the model gives its first answers, a good part of the quake hasn’t happened yet.
+
+The other half of the reason is how rare they are. Only 48 of the 10,087 training quakes are above magnitude 6. A quake that looks like this after five seconds usually stops at 5.5, and the model has learned exactly that.
+
+I checked whether it had simply learned it wrong. For all the quakes above 6, the magnitude at five seconds is 0.7 too low on average. Turned the other way around, it looks different: whenever the model says a quake is above 6, it is right on average, to within 0.04. The same goes for the ones it places between 5.5 and 6. If I forced it to say larger numbers, it would get the middle ones wrong and raise more false alarms.
+
+## The uncertainty should have shown it
+
+For Anchorage the model said 6.0 plus or minus 0.2 at five seconds. The answer was low, and it was also too sure of itself. A range that honest about large quakes would need many more of them in training, and I don’t have them.
+
+## Could I have added more?
+
+There is a public set with 152 quakes above magnitude 6. Before downloading anything I wrote down what would make it worth it, then checked its table against my rules. Of the 152, only 57 have enough stations that started recording before the P wave. Without the ones from Alaska, which I was keeping for the final test, and the ones I already had, 42 were left.
+
+There was a second problem. Two identical trainings with different random seeds can differ by up to 14% on quakes this large, just by luck, because there are only 48 to measure on. An improvement of 10% would have been impossible to prove. I stopped there.
+
+What does help is waiting. The estimate keeps climbing as the rupture grows, so a real system should keep updating its answer and never treat the first one as final. You can watch that in the [Anchorage replay](/replay/anchorage-2018).

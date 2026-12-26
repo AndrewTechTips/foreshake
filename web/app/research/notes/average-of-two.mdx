@@ -1,0 +1,30 @@
+import { Average } from '~/research/figures/Average'
+import { noteMeta } from '~/research/notes'
+
+export const meta = noteMeta('average-of-two')
+
+In the final test on Romania, the small network I keep for comparison did better than the transformer on deep quakes after ten seconds: an error of 0.22 against 0.27. It has no attention and looks at one station at a time, so this stung a little.
+
+The obvious fix was to average the two. On the Romanian quakes that would have worked very well. But Romania was where I had got the idea, so it couldn’t also be the proof. I went back to the regions I had trained on.
+
+<Average />
+
+## Learning the weights instead
+
+A plain average is crude, so I also let the data choose how much of each network to use. One version had a separate weight for each moment. The other also looked at how deep the model thought the quake was, since depth was where the trouble started. The weights were always learned from the other three regions.
+
+I had fixed the rule in advance: at least 3% less error on deep quakes, no region getting worse, and no harm to the rest.
+
+| Deep quakes, 10 and 20 s     | Average | New Zealand | Italy  | Chile |
+| ---------------------------- | ------- | ----------- | ------ | ----- |
+| Small network alone          | +9.4%   | −3.3%       | +21.7% | +9.9% |
+| One weight for each moment   | −0.1%   | 0           | 0      | −0.3% |
+| Weights that depend on depth | +2.0%   | 0           | +6.6%  | −0.7% |
+
+Neither passed. When they were allowed to choose, the weights almost always picked the transformer alone.
+
+## What I took from it
+
+If New Zealand had been the only region I checked, I would have shipped the average and written about how well it worked. The number was real. It just didn’t carry over to the next country.
+
+Romania’s result stands as it is, with the small network ahead on deep quakes at ten seconds. I have no rule, learned somewhere else, that would have told me when to switch.

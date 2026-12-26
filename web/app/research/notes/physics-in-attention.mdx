@@ -1,0 +1,41 @@
+import { Attention } from '~/research/figures/Attention'
+import { noteMeta } from '~/research/notes'
+
+export const meta = noteMeta('physics-in-attention')
+
+In a transformer, every station decides how much to listen to every other one. Normally it works that out from the content alone. I thought I could help it, because a seismologist already knows which pairs of stations have something to say to each other.
+
+So I added a term to the attention score, computed for each pair from five quantities: how far apart the two stations are, how differently they lie in time along the wave, whether the wave leaves the source in the same direction towards both, how well the second one fits the estimated location, and whether the wave has reached it yet.
+
+I compared three versions: plain attention, attention with this physics, and attention with a small network that gets only the relative position and the arrival time and has to learn the rest.
+
+## First round
+
+Physics won, barely. It was 2.4 to 2.9% better than plain attention and 0.7% better than the learned version, while two identical training runs differ by about 1.5%.
+
+When I looked inside, the weights of the physics term were still almost zero, between 0.01 and 0.03. They start from zero and learn at the same pace as the rest of the network, so the attention had hardly used them.
+
+## Second round
+
+I let that term learn 30 times faster, for both versions that have one, and ran everything again.
+
+<Attention />
+
+Now the physics did something, and the learned version did more. Five seconds in, at a station, it beat the physics by 4.4%.
+
+Where there is no station, neither of them beat plain attention. That told me what they were really good at: finding the station that sits right where the question is asked and using its signal.
+
+## On all the data
+
+I kept the learned version and trained it on the full set. There the gain grew, and it reached the places without a station too.
+
+| Against plain attention   | 3 s   | 5 s    | 10 s   |
+| ------------------------- | ----- | ------ | ------ |
+| At a station              | −8.8% | −12.0% | −20.5% |
+| Where there is no station | −3.4% | −3.2%  | −5.1%  |
+
+## What I’d say about it now
+
+The comparison isn’t perfectly even. The physics term is a single layer with 240 weights, and the learned one has 2,688. A larger physics term might have done better, and I didn’t try it.
+
+Physics is still in the model, in a simpler place. The network starts from the full answer of the classical method and learns how to correct it.

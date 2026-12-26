@@ -9,7 +9,7 @@ __pycache__/
 *.egg-info/
 
 # seismic data is downloaded from its source, never republished here
-data/
+/data/
 results/
 logs/
 
@@ -19,3 +19,10 @@ models/*
 !models/calibration.json
 !models/memory_calibration.json
 !models/classical.npz
+
+# website
+web/node_modules/
+web/build/
+web/.react-router/
+web/test-results/
+web/playwright-report/

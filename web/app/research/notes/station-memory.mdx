@@ -1,0 +1,44 @@
+import { Memory } from '~/research/figures/Memory'
+import { noteMeta } from '~/research/notes'
+
+export const meta = noteMeta('station-memory')
+
+Some places always shake harder than the model says. A station on soft ground, or at the edge of a valley, gets it wrong in the same direction quake after quake. The model has no way of knowing, because it had never seen that country before.
+
+A network that is already running does know. It has the recordings of every quake so far. So after each one I compare the prediction with what was measured at each station, keep the average difference, and add it to the next prediction there. Nothing is retrained.
+
+<Memory />
+
+## How it works
+
+A station with one or two quakes behind it isn’t trusted much. It takes five before its own history counts as much as everything else. Until then the correction leans on the stations within about 20 km and on the average for the whole region. Places without a station get their correction from the neighbours alone.
+
+A quake only enters the memory ten minutes after it happened, when its shaking would really be known.
+
+## What it gained
+
+Shaking error on all 10,087 quakes, without and with memory:
+
+| Seconds after detection | At a station  | Change | Where there is none | Change |
+| ----------------------- | ------------- | ------ | ------------------- | ------ |
+| 1                       | 0.423 → 0.359 | −15%   | 0.499 → 0.439       | −12%   |
+| 3                       | 0.354 → 0.301 | −15%   | 0.444 → 0.398       | −10%   |
+| 5                       | 0.316 → 0.270 | −15%   | 0.410 → 0.374       | −9%    |
+| 10                      | 0.263 → 0.229 | −13%   | 0.375 → 0.349       | −7%    |
+| 20                      | 0.217 → 0.195 | −10%   | 0.350 → 0.338       | −3%    |
+
+It is the largest single gain I got after the model itself, and it needs no graphics card. The uncertainty improved too. In Chile the 90% intervals had been holding the truth 78% of the time at five seconds. With memory they hold it at least 88% of the time.
+
+It has a price. With the corrections the model catches 59% of the strong shaking instead of 48%, but 30% of its alarms are false instead of 21%.
+
+## Checking that it doesn’t cheat
+
+A method that uses past measurements can easily peek at the future by mistake, so I broke things on purpose. I scrambled the shaking in the second half of the quakes, and the answers for the first half stayed exactly the same. I scrambled the measurements at the hidden stations, and nothing changed there either. Then I shuffled the stations between them. The gain at stations almost disappeared, which is what should happen if it really comes from each place’s own history.
+
+The exception was Chile, where part of the gain survived the shuffle. The model is too low almost everywhere there, so any station’s history helps any other.
+
+## Where it did nothing
+
+In Romania the error only went from 0.287 to 0.276. The model wasn’t consistently wrong there, so there was little to remember. In Alaska, where it predicts about 1.6 times too little on average, memory took the error from 0.336 to 0.268.
+
+It also assumes the past keeps going. Stopping the updates after the first 30 quakes made some answers in California worse than having no memory at all.

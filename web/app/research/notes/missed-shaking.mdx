@@ -1,0 +1,41 @@
+import { Alarms } from '~/research/figures/Alarms'
+import { noteMeta } from '~/research/notes'
+
+export const meta = noteMeta('missed-shaking')
+
+I count a place as strongly shaken when the ground there reaches 10 cm/s² after the moment of the answer. People clearly feel that. In the four training regions there were 3,122 such cases at stations, five seconds after the first detection.
+
+The model warned for 48% of them, and 21% of its alarms were for nothing. The first number bothered me for a while, so I tried to find out where the other half went.
+
+<Alarms />
+
+## Is it the model?
+
+I gave a standard attenuation formula something no early warning system has at five seconds: the true magnitude and the true location. All it had to do was turn them into shaking at each station.
+
+It caught 36% of the strongly shaken places, with 42% false alarms. When I also let it fit its coefficients on the very region it was tested on, it got to 42% and 30%. The model, which has to work out the magnitude and the location by itself, does better than both because it can see how each station has moved so far.
+
+So most of the missing half isn’t a magnitude problem. Two towns at the same distance from the same quake can shake very differently, and a formula built on size and distance can’t tell them apart. [Minson and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC6385233/) reached the same conclusion in 2019: even a system that knows the quake perfectly will miss some places and warn others for nothing.
+
+## Near misses
+
+The places it missed weren’t all far off. Half of them had a prediction of about 5 cm/s² or more, so the model saw something coming and stopped short of the threshold.
+
+That makes the threshold a choice, and not one for me to make. At 30% instead of 50% the model catches 60% of the strong shaking and is wrong in 35% of its alarms. For stopping a train that may be fine. For waking up a city, probably not.
+
+## Against other methods
+
+The same 3,122 places, each method with its usual threshold:
+
+| Method                                        | Caught  | False alarms |
+| --------------------------------------------- | ------- | ------------ |
+| Strongest shaking already seen within 30 km   | 46%     | 83%          |
+| Classical method                              | 26%     | 41%          |
+| Small network that sees one station at a time | 51%     | 37%          |
+| Foreshake                                     | **48%** | **21%**      |
+
+The first row is my version of PLUM, the method Japan uses next to its main one. The small network catches slightly more, and pays for it with almost twice the share of false alarms.
+
+## Where it could still improve
+
+Above magnitude 6 the formula with the true magnitude is clearly better than the model: an error of 0.52 against 0.65. There the magnitude really is the problem, and [that has its own note](/research/big-quakes-start-small).

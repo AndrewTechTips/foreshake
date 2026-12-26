@@ -1,0 +1,26 @@
+import { Soil } from '~/research/figures/Soil'
+import { noteMeta } from '~/research/notes'
+
+export const meta = noteMeta('soil-map')
+
+Soft ground shakes harder than rock. Every building code takes that into account, and my model doesn’t know what it is standing on. The usual measure is Vs30, the speed of S waves through the top 30 metres, and the USGS has a [map of it for the whole world](https://earthquake.usgs.gov/data/vs30/).
+
+Adding it as an input would have meant training everything again. First I tried the cheap version: take the mistakes the model already makes, see whether soil explains them, and correct them with a straight line. The line is learned from three regions and applied to the fourth.
+
+A straight line is weaker than a network, so I asked for little: 1% less error on average, and an improvement in at least three regions out of four.
+
+<Soil />
+
+On average the error went up by 0.04%, and it improved in only two regions. Even a line fitted to the region it was tested on, which is cheating, helped by more than half a percent only in New Zealand.
+
+## Is it the soil or the map?
+
+For 111 of the Californian stations somebody has measured the soil on site. Among those, shaking clearly drops as the ground gets harder, with a slope of −0.31. At the very same stations, the map’s values give a slope of −0.02, which is nothing. In Chile the map even has the sign the wrong way round.
+
+So the effect is real, and the map doesn’t show it where I needed it. For most of the world it estimates the soil from how steep the terrain is. That can be fine for a whole area and still wrong for the one spot where a station stands.
+
+I can’t swap it for measured values either. They exist for 120 of the 1,395 stations.
+
+## A better soil map
+
+The place does matter. If I knew each station’s average mistake, the error there would drop by 9 to 32%, depending on the region. That is exactly what [the station memory](/research/station-memory) learns, from real quakes instead of a map. With memory switched on, adding soil changes the error at stations by 0.01%.

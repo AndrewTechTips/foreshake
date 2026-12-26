@@ -139,6 +139,18 @@ def peaks_until(x, start, times=PHYSICS_TIMES):
     return np.stack([np.log10(m[:, [c - start for c in ends]] + 1e-6) for m in tops], -1)
 
 
+def repeated_records(z, stations):
+    """The same recording served under two names, like PLOR and PLOR4 in Romania. The first one stays, the rest go."""
+    z = z - z.mean(1, keepdims=True)
+    norms, repeated = np.sqrt((z**2).sum(1)) + 1e-9, np.zeros(len(z), bool)
+    for i in range(len(z)):
+        for j in range(i):
+            same_place = np.hypot(*to_km(*stations[i], *stations[j])) < 0.01
+            if same_place and not repeated[j] and z[i] @ z[j] > 0.999 * norms[i] * norms[j]:
+                repeated[i] = True
+    return repeated
+
+
 def one_quake(job, times=PHYSICS_TIMES):
     path, T, cleaning = job
     try:
@@ -152,6 +164,8 @@ def one_quake(job, times=PHYSICS_TIMES):
     if info["id"] in cleaning["overlapping"]:
         return "overlaps another"
     kept &= np.hypot(*to_km(stations[:, 0], stations[:, 1], *stations[0]).T) < MAX_SPREAD
+    x, stations = x[kept], stations[kept]
+    kept = ~repeated_records(x[:, 0], stations)
     x, stations = x[kept], stations[kept]
     if len(x) < 4:
         return "too few stations"

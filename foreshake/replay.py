@@ -7,6 +7,7 @@ Output: results/replays/<name>.json, which the app draws from.
 """
 
 import json
+from functools import cache
 
 import numpy as np
 
@@ -115,27 +116,41 @@ def answers(c, points, classical, models):
     return (np.array(mag), np.array(loc), np.array(pga)), predict(models, d, times)
 
 
-def corrections(region, time, places, is_station):
-    """Station memory from everything that happened in the region before this quake: [time, place], in log10."""
+@cache
+def memories(region, time):
+    """What the station memory has learned from everything that happened in the region before this quake."""
     d, r = (
         np.load(SET_DIR / f"prepared_{region}.npz"),
         np.load(ROOT / "results" / f"{region}_final.npy", allow_pickle=True).item(),
     )
     earlier = np.flatnonzero(d["time"].astype("datetime64[s]") < np.datetime64(time) - np.timedelta64(10, "m"))
-    coords, c = coordinates(d), []
+    coords, learned = coordinates(d), []
     for t in MEMORY_TIMES:
         m = StationMemory()
         for i in earlier:
             s = d["pga_mask"][i]
             m.add(coords[i, s], d["pga"][i, s] - r[f"with_{t}"]["transformer"][i, s])
-        c.append(np.where(is_station, m.correction(places), m.correction(places, at_station=False)))
+        learned.append(m)
+    return learned
+
+
+def corrections(region, time, places, is_station):
+    """What that memory adds to the predicted shaking: [time, place], in log10."""
+    c = [
+        np.where(is_station, m.correction(places), m.correction(places, at_station=False))
+        for m in memories(region, time)
+    ]
     return np.array(c)[np.abs(times[:, None] - MEMORY_TIMES).argmin(1)]
 
 
-def replay(name, classical, models):
+def replay(name, classical, models, without=()):
+    """The whole quake, second by second. without: stations that were switched off; then nothing is written to disk."""
     region, path = QUAKES[name]
     T, cleaning = travel_times(), json.loads((SET_DIR / "cleaning.json").read_text())[region]
-    c = one_quake((path, T, {"stations": cleaning["stations"], "duplicates": [], "overlapping": []}), times)
+    off = [*cleaning["stations"], *without]
+    c = one_quake((path, T, {"stations": off, "duplicates": [], "overlapping": []}), times)
+    if without and not isinstance(c, dict):
+        return None  # too few stations left to say anything
     assert isinstance(c, dict), c
     with np.load(path) as f:
         raw, every_row, station_names, info = (
@@ -233,8 +248,9 @@ def replay(name, classical, models):
         "shaking_classical": rounded(c_pga[:, kept]),
         "signal": rounded(z),
     }
-    REPLAY_DIR.mkdir(parents=True, exist_ok=True)
-    (REPLAY_DIR / f"{name}.json").write_text(json.dumps(out, ensure_ascii=False))
+    if not without:
+        REPLAY_DIR.mkdir(parents=True, exist_ok=True)
+        (REPLAY_DIR / f"{name}.json").write_text(json.dumps(out, ensure_ascii=False))
     return out, c, r
 
 

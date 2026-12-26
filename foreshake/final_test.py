@@ -15,7 +15,7 @@ from foreshake.evaluate import classical_prediction, load_models, predict
 from foreshake.regions import ROOT, TEST_REGIONS, TRAIN_REGIONS, UNSEEN_REGION
 from foreshake.significance import errors_per_quake, measure
 from foreshake.station_memory import apply_memory
-from foreshake.train import load_region
+from foreshake.train import hide, load_region
 
 times = [1, 3, 5, 10, 20]
 methods = ["classical", "neighbours", "classical+", "small_net", "transformer"]
@@ -27,6 +27,12 @@ def compare(a, b, i):
     n = np.random.default_rng(42).choice(i, (2000, len(i)))
     diff = a[0][n].sum(1) / b[0][n].sum(1) - 1
     return f"{100 * (a[0][i].sum() / b[0][i].sum() - 1):+5.1f}% [{100 * np.quantile(diff, 0.025):+.0f}, {100 * np.quantile(diff, 0.975):+.0f}]"
+
+
+def nearest_visible(d):
+    # how far the closest station that isn't hidden is, for every place
+    D = np.linalg.norm(d["pos"][:, :, None] - d["pos"][:, None], axis=-1)
+    return np.where((d["mask"] & ~hide(d))[:, None], D, np.inf).min(-1)
 
 
 def main():
@@ -75,6 +81,20 @@ def main():
                         + f"  | against classical {compare(er['transformer'], er['classical'], i)}"
                         f", against the small network {compare(er['transformer'], er['small_net'], i)}  ({len(i)} quakes, {n} places)"
                     )
+            if hidden:
+                # only the places with no visible station within 1 km: Plostina, in Romania, has seven instruments side by side
+                alone = {**d, "pga_mask": d["pga_mask"] & (nearest_visible(full) > 1)}
+                e_alone = {
+                    m: errors_per_quake(alone, c_mag, c_loc, r[m], t)["shaking"]
+                    for m in ("classical", "small_net", "transformer")
+                }
+                i = np.flatnonzero(e_alone["classical"][1])
+                print(
+                    "no station within 1 km: "
+                    + "  ".join(f"{m} {v[0].sum() / v[1].sum():.3f}" for m, v in e_alone.items())
+                    + f"  | against classical {compare(e_alone['transformer'], e_alone['classical'], i)}, against the small network "
+                    f"{compare(e_alone['transformer'], e_alone['small_net'], i)}  ({e_alone['classical'][1].sum()} places)"
+                )
             if one_by_one:
                 print(
                     "each model alone against classical: "

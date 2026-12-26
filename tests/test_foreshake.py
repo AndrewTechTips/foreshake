@@ -5,7 +5,18 @@ import pytest
 
 from foreshake.classical import ClassicalMethod
 from foreshake.evaluate import load_models, predict
-from foreshake.prepare import CONFIRM, N_INPUT, N_STATIONS, PHYSICS_TIMES, RATE, associate, detect, p_time, travel_times
+from foreshake.prepare import (
+    CONFIRM,
+    N_INPUT,
+    N_STATIONS,
+    PHYSICS_TIMES,
+    RATE,
+    associate,
+    detect,
+    p_time,
+    repeated_records,
+    travel_times,
+)
 from foreshake.station_memory import StationMemory
 from foreshake.train import s_arrival
 
@@ -73,6 +84,15 @@ def test_one_station_is_not_an_earthquake():
     assert associate([np.array([1.0]), *[nothing] * 4], D) is None
     first, arrival = associate([np.array([1.0]), np.array([3.0]), np.array([5.0]), nothing, nothing], D)
     assert first == 0 and np.isnan(arrival[3:]).all()
+
+
+def test_a_recording_served_twice_is_counted_once():
+    rng = np.random.default_rng(0)
+    a, b, c = rng.normal(size=(3, 1000))
+    places = np.array([[45.85, 26.65], [45.85, 26.65], [45.85, 26.65], [46.5, 27.0]])
+    # the same signal at the same place, another instrument at that place, the same signal somewhere else
+    assert repeated_records(np.stack([a, a + 3, b, a]), places).tolist() == [False, True, False, False]
+    assert not repeated_records(np.stack([a, b, c, a]), places).any()
 
 
 def test_grid_search_finds_the_epicentre(quake):
